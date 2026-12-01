@@ -7,94 +7,255 @@
 
     <!-- Main navigation -->
     <nav class="main-navigation" aria-label="Hauptnavigation">
-      <button
-        class="nav-treatment"
-        id="treatment-toggle"
-        type="button"
-        aria-expanded="false"
-      >
-        Behandlungen
-      </button>
-
-      <button
-        class="treatment-arrow"
-        id="treatment-arrow"
-        type="button"
-        aria-label="Behandlungen öffnen"
-      >
-        <span class="chevron"></span>
-      </button>
+      <a class="nav-aktionen" href="#aktionen">
+        Aktionen
+      </a>
 
       <a class="nav-about" href="#about">
         Über uns
       </a>
+
       <a class="nav-why" href="#why">
-        Warum wir?
+        Warum wir
       </a>
-      <a class="nav-process" href="#process">
+
+      <div class="treatment-dropdown">
+        <button
+          class="nav-treatment"
+          id="treatment-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="desktop-treatment-submenu"
+        >
+          Behandlungen
+        </button>
+
+        <button
+          class="treatment-arrow"
+          id="treatment-arrow"
+          type="button"
+          aria-label="Behandlungen öffnen"
+          aria-expanded="false"
+          aria-controls="desktop-treatment-submenu"
+        >
+          <span class="chevron"></span>
+        </button>
+
+        <div class="treatment-submenu" id="desktop-treatment-submenu" hidden>
+          <a href="#laser-haarentfernung">Laser Haarentfernung</a>
+          <a href="#elektroepilation">Elektroepilation</a>
+          <a href="#kosmetologie">Kosmetologie</a>
+          <a href="#manikuere-fusspflege">Maniküre/Fußpflege</a>
+        </div>
+      </div>
+
+      <button
+        class="nav-process"
+        id="process-toggle"
+        type="button"
+        aria-expanded="false"
+      >
         Ablauf
-      </a>
+      </button>
+
+      <button
+        class="process-arrow"
+        id="process-arrow"
+        type="button"
+        aria-label="Ablauf öffnen"
+      >
+        <span class="chevron"></span>
+      </button>
+
       <a class="nav-faq" href="#faq">
         FAQ
       </a>
+
       <a class="nav-bewertungen" href="#bewertungen">
         Bewertungen
       </a>
+
       <a class="nav-footer" href="#footer">
         Kontakt
       </a>
     </nav>
 
-    <!-- Booking button -->
-    <button class="booking-button" type="button">
-      TERMIN BUCHEN
-    </button>
+    <!-- Header actions: Language + Mobile menu -->
+    <div class="header-actions">
+      <!-- Language selector -->
+      <div class="language-selector">
+        <button
+          class="language-toggle"
+          id="language-toggle"
+          type="button"
+          aria-expanded="false"
+        >
+          <span id="current-language">DE</span>
+          <span class="language-arrow">
+            <span class="chevron"></span>
+          </span>
+        </button>
 
-    <!-- Language selector -->
-    <div class="language-selector">
+        <div class="language-menu" id="language-menu" hidden>
+          <button type="button" data-language="DE">
+            DE
+          </button>
+          <button type="button" data-language="RU">
+            RU
+          </button>
+          <button type="button" data-language="UA">
+            UA
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu button -->
       <button
-        class="language-toggle"
-        id="language-toggle"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
         type="button"
+        aria-label="Menü öffnen"
         aria-expanded="false"
       >
-        <span id="current-language">DE</span>
-        <span class="language-arrow">
-          <span class="chevron"></span>
-        </span>
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
-
-      <div class="language-menu" id="language-menu" hidden>
-        <button type="button" data-language="DE">
-          DE
-        </button>
-        <button type="button" data-language="RU">
-          RU
-        </button>
-        <button type="button" data-language="UA">
-          UA
-        </button>
-      </div>
     </div>
   </div>
 </header>
 
+<!-- Mobile Sidebar -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<aside class="mobile-sidebar" id="mobile-sidebar" aria-hidden="true">
+  <!-- Sidebar header -->
+  <div class="sidebar-header">
+    <span class="sidebar-brand">AlexandritHaus</span>
+
+    <button
+      class="sidebar-close"
+      id="sidebar-close"
+      type="button"
+      aria-label="Menü schließen"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Sidebar navigation -->
+  <nav class="sidebar-navigation" aria-label="Mobile Navigation">
+    <button
+      class="sidebar-link sidebar-treatment-toggle"
+      id="sidebar-treatment-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="sidebar-treatment-submenu"
+    >
+      <span>Behandlungen</span>
+      <span class="sidebar-arrow">›</span>
+    </button>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-submenu" id="sidebar-treatment-submenu" hidden>
+      <a href="#laser-haarentfernung">Laser Haarentfernung</a>
+      <a href="#elektroepilation">Elektroepilation</a>
+      <a href="#kosmetologie">Kosmetologie</a>
+      <a href="#manikuere-fusspflege">Maniküre/Fußpflege</a>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <a href="#about" class="sidebar-link">
+      <span>Über uns</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#why" class="sidebar-link">
+      <span>Warum wir?</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#ablauf" class="sidebar-link">
+      <span>Ablauf</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#faq" class="sidebar-link">
+      <span>FAQ</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#bewertungen" class="sidebar-link">
+      <span>Bewertungen</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#footer" class="sidebar-link">
+      <span>Kontakt</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <!-- Appointment button -->
+    <a href="#kontakt" class="sidebar-appointment">
+      <span>Jetzt Termin buchen</span>
+      <span>→</span>
+    </a>
+  </nav>
+</aside>
+
 <script>
-  const treatmentToggle = document.querySelector<HTMLButtonElement>("#treatment-toggle");
-  const treatmentArrow = document.querySelector<HTMLButtonElement>("#treatment-arrow");
-  const languageToggle = document.querySelector<HTMLButtonElement>("#language-toggle");
+  const treatmentToggle =
+    document.querySelector<HTMLButtonElement>("#treatment-toggle");
+  const treatmentArrow =
+    document.querySelector<HTMLButtonElement>("#treatment-arrow");
+  const languageToggle =
+    document.querySelector<HTMLButtonElement>("#language-toggle");
   const languageMenu = document.querySelector<HTMLDivElement>("#language-menu");
-  const currentLanguage = document.querySelector<HTMLSpanElement>("#current-language");
+  const currentLanguage =
+    document.querySelector<HTMLSpanElement>("#current-language");
 
   function toggleTreatments() {
     const isOpen = treatmentToggle?.getAttribute("aria-expanded") === "true";
+    const newState = !isOpen;
 
-    treatmentToggle?.setAttribute("aria-expanded", String(!isOpen));
-    treatmentArrow?.setAttribute("aria-expanded", String(!isOpen));
+    treatmentToggle?.setAttribute("aria-expanded", String(newState));
+    treatmentArrow?.setAttribute("aria-expanded", String(newState));
+
+    const desktopSubmenu = document.querySelector<HTMLElement>(
+      "#desktop-treatment-submenu",
+    );
+
+    if (desktopSubmenu) {
+      desktopSubmenu.hidden = !newState;
+    }
   }
 
   treatmentToggle?.addEventListener("click", toggleTreatments);
   treatmentArrow?.addEventListener("click", toggleTreatments);
+
+  const processToggle =
+    document.querySelector<HTMLButtonElement>("#process-toggle");
+  const processArrow =
+    document.querySelector<HTMLButtonElement>("#process-arrow");
+
+  function toggleProcess() {
+    const isOpen = processToggle?.getAttribute("aria-expanded") === "true";
+
+    processToggle?.setAttribute("aria-expanded", String(!isOpen));
+    processArrow?.setAttribute("aria-expanded", String(!isOpen));
+  }
+
+  processToggle?.addEventListener("click", toggleProcess);
+  processArrow?.addEventListener("click", toggleProcess);
 
   languageToggle?.addEventListener("click", () => {
     const isOpen = languageToggle.getAttribute("aria-expanded") === "true";
@@ -105,32 +266,36 @@
     }
   });
 
-  languageMenu?.querySelectorAll("button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const language = button.dataset.language;
+  function selectLanguage(button: HTMLButtonElement) {
+    const language = button.dataset.language;
 
-      if (!language) return;
+    if (!language) return;
 
-      if (currentLanguage) {
-        currentLanguage.textContent = language;
-      }
+    if (currentLanguage) {
+      currentLanguage.textContent = language;
+    }
 
-      if (languageMenu) {
-        languageMenu.hidden = true;
-      }
+    if (languageMenu) {
+      languageMenu.hidden = true;
+    }
 
-      languageToggle?.setAttribute("aria-expanded", "false");
+    languageToggle?.setAttribute("aria-expanded", "false");
 
-      document.documentElement.lang =
-        language === "UA" ? "uk" : language.toLowerCase();
+    document.documentElement.lang =
+      language === "UA" ? "uk" : language.toLowerCase();
 
-      document.dispatchEvent(
-        new CustomEvent("language-change", {
-          detail: { language },
-        }),
-      );
+    document.dispatchEvent(
+      new CustomEvent("language-change", {
+        detail: { language },
+      }),
+    );
+  }
+
+  languageMenu
+    ?.querySelectorAll<HTMLButtonElement>("button")
+    .forEach((button) => {
+      button.addEventListener("click", () => selectLanguage(button));
     });
-  });
 
   document.addEventListener("click", (event) => {
     const target = event.target;
@@ -147,22 +312,96 @@
       languageToggle?.setAttribute("aria-expanded", "false");
     }
   });
+
+  // Mobile Sidebar
+  const mobileMenuToggle = document.querySelector<HTMLButtonElement>(
+    "#mobile-menu-toggle",
+  );
+
+  const mobileSidebar = document.querySelector<HTMLElement>("#mobile-sidebar");
+
+  const sidebarOverlay =
+    document.querySelector<HTMLDivElement>("#sidebar-overlay");
+
+  const sidebarClose =
+    document.querySelector<HTMLButtonElement>("#sidebar-close");
+
+  const sidebarTreatmentToggle = document.querySelector<HTMLButtonElement>(
+    "#sidebar-treatment-toggle",
+  );
+
+  const sidebarTreatmentSubmenu = document.querySelector<HTMLElement>(
+    "#sidebar-treatment-submenu",
+  );
+
+  function toggleSidebarTreatments() {
+    const isOpen =
+      sidebarTreatmentToggle?.getAttribute("aria-expanded") === "true";
+
+    const newState = !isOpen;
+
+    sidebarTreatmentToggle?.setAttribute("aria-expanded", String(newState));
+
+    if (sidebarTreatmentSubmenu) {
+      sidebarTreatmentSubmenu.hidden = !newState;
+    }
+  }
+
+  sidebarTreatmentToggle?.addEventListener("click", toggleSidebarTreatments);
+
+  function openSidebar() {
+    mobileSidebar?.classList.add("is-open");
+    sidebarOverlay?.classList.add("is-open");
+
+    mobileSidebar?.setAttribute("aria-hidden", "false");
+    mobileMenuToggle?.setAttribute("aria-expanded", "true");
+
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSidebar() {
+    mobileSidebar?.classList.remove("is-open");
+    sidebarOverlay?.classList.remove("is-open");
+
+    mobileSidebar?.setAttribute("aria-hidden", "true");
+    mobileMenuToggle?.setAttribute("aria-expanded", "false");
+
+    document.body.style.overflow = "";
+  }
+
+  mobileMenuToggle?.addEventListener("click", openSidebar);
+  sidebarClose?.addEventListener("click", closeSidebar);
+  sidebarOverlay?.addEventListener("click", closeSidebar);
+
+  mobileSidebar?.querySelectorAll(".sidebar-navigation a").forEach((link) => {
+    link.addEventListener("click", closeSidebar);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeSidebar();
+    }
+  });
 </script>
 
 <style>
   .site-header {
     width: 100%;
-    height: 90px;
-    background: #d9d9d9;
+    height: 91px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 0 0 16px 16px;
     position: sticky;
     top: 0;
     z-index: 1000;
+    margin-bottom: -91px;
   }
 
   .header-inner {
     position: relative;
-    width: 1440px;
-    height: 90px;
+    top: 25px;
+    width: 1200px;
+    height: 41px;
     margin: 0 auto;
   }
 
@@ -170,10 +409,10 @@
 
   .logo {
     position: absolute;
-    left: 120px;
-    top: 9px;
-    /* width: 72px; */
-    height: 72px;
+    left: 0;
+    top: 0;
+    width: 218px;
+    height: 41px;
     display: block;
   }
 
@@ -188,17 +427,67 @@
 
   .main-navigation {
     position: absolute;
-    left: 328px;
-    top: 35px;
-    width: 562px;
-    height: 20px;
+    left: 309px;
+    top: 9.5px;
+    width: 753px;
+    height: 22px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Desktop Behandlungen dropdown */
+  .treatment-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .treatment-dropdown .treatment-arrow {
+    margin-left: 0;
+  }
+
+  .treatment-submenu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    z-index: 100;
+    min-width: 230px;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+  }
+
+  .treatment-submenu[hidden] {
+    display: none;
+  }
+
+  .treatment-submenu a {
+    display: block;
+    padding: 10px 14px;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .treatment-submenu a:hover {
+    background: var(--color-neutral);
   }
 
   .main-navigation a,
-  .nav-treatment {
-    position: absolute;
-    top: 0.5px;
-    height: 19px;
+  .nav-treatment,
+  .nav-process {
+    position: static;
+    height: 22px;
     padding: 0;
     border: 0;
     background: none;
@@ -206,25 +495,25 @@
     font-family: "Manrope", sans-serif;
     font-size: 14px;
     font-weight: 400;
-    line-height: normal;
+    line-height: 22px;
     letter-spacing: 0;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
   }
 
-  .nav-treatment {
-    left: 0;
-    width: 97px;
+  .nav-treatment,
+  .nav-process {
+    width: auto;
     text-align: left;
   }
 
-  .treatment-arrow {
-    position: absolute;
-    left: 105px;
-    top: 0;
-    width: 20px;
-    height: 20px;
+  .treatment-arrow,
+  .process-arrow {
+    position: static;
+    width: 12px;
+    height: 22px;
+    margin-left: -20px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -232,36 +521,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .nav-about {
-    left: 133px;
-    width: 59px;
-  }
-
-  .nav-why {
-    left: 208px;
-    width: 78px;
-  }
-
-  .nav-process {
-    left: 310px;
-    width: 42px;
-  }
-
-  .nav-faq {
-    left: 376px;
-    width: 26px;
-  }
-
-  .nav-bewertungen {
-    left: 426px;
-    width: 88px;
-  }
-
-  .nav-footer {
-    left: 538px;
-    width: 51px;
   }
 
   .chevron {
@@ -274,39 +533,18 @@
     transition: transform 0.2s ease;
   }
 
-  #treatment-toggle[aria-expanded="true"] ~ .treatment-arrow .chevron {
+  #treatment-toggle[aria-expanded="true"] ~ .treatment-arrow .chevron,
+  #process-toggle[aria-expanded="true"] ~ .process-arrow .chevron {
     transform: rotate(225deg) translateY(-2px);
-  }
-
-  /* Booking button */
-
-  .booking-button {
-    position: absolute;
-    left: 1069px;
-    top: 25px;
-    width: 172px;
-    height: 40px;
-    padding: 10px;
-    border: none;
-    border-radius: 333px;
-    background: #8c8c8c;
-    color: #ffffff;
-    font-family: "Manrope", sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    line-height: normal;
-    white-space: nowrap;
-    cursor: pointer;
   }
 
   /* Language selector */
 
   .language-selector {
     position: absolute;
-    left: 1270px;
-    top: 33px;
-    width: 49px;
+    left: 1153px;
+    top: 8.5px;
+    width: 47px;
     height: 24px;
   }
 
@@ -319,7 +557,7 @@
     padding: 0;
     border: none;
     background: transparent;
-    color: #49363b;
+    color: #250702;
     font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: 500;
@@ -332,6 +570,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #250702;
   }
 
   .language-menu {
@@ -351,7 +590,7 @@
     padding: 8px;
     border: none;
     background: transparent;
-    color: #49363b;
+    color: #250702;
     font-family: "Manrope", sans-serif;
     font-size: 14px;
     text-align: left;
@@ -362,9 +601,287 @@
     background: #f2ebed;
   }
 
-  @media (min-width: 1441px) {
+  /* Mobile menu button */
+
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .site-header {
+      height: 63.47px;
+      background: rgba(255, 249, 245, 0.75);
+      box-shadow: none;
+      border-radius: 0;
+      margin-bottom: -63.47px;
+    }
+
     .header-inner {
-      width: 1440px;
+      position: relative;
+      top: 0;
+      width: calc(100% - 40px);
+      height: 51px;
+      margin: 6px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      position: static;
+      width: 190px;
+      height: 35px;
+      flex-shrink: 0;
+    }
+
+    .main-navigation {
+      display: none;
+    }
+
+    .header-actions {
+      position: absolute;
+      right: 0;
+      top: 8.5px;
+      width: 93px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .language-selector {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 49px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .language-toggle {
+      width: 49px;
+      height: 24px;
+    }
+
+    .mobile-menu-toggle {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 34px;
+      height: 34px;
+      padding: 9px;
+      border: none;
+      border-radius: 25px;
+      background: var(--color-rose);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-toggle span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 3px;
+      background: #fdf6f8;
+    }
+  }
+
+  /* Mobile Sidebar */
+
+  .sidebar-overlay,
+  .mobile-sidebar {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .sidebar-overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(37, 7, 2, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+    }
+
+    .mobile-sidebar {
+      display: block;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(402px, 100vw);
+      height: 100vh;
+      height: 100dvh;
+      box-sizing: border-box;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--color-background);
+      z-index: 1101;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    /* Sidebar header */
+
+    .sidebar-header {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand {
+      color: var(--color-heading);
+      font-family: var(--font-heading);
+      font-size: 22px;
+    }
+
+    .sidebar-close {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .sidebar-close span {
+      position: absolute;
+      top: 16px;
+      left: 8px;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--color-text);
+    }
+
+    .sidebar-close span:first-child {
+      transform: rotate(45deg);
+    }
+
+    .sidebar-close span:last-child {
+      transform: rotate(-45deg);
+    }
+
+    /* Sidebar navigation */
+
+    .sidebar-navigation {
+      position: absolute;
+      top: 125px;
+      right: 20px;
+      width: 267px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Behandlungen submenu */
+    .sidebar-treatment-toggle {
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sidebar-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .sidebar-treatment-toggle[aria-expanded="true"] .sidebar-arrow {
+      transform: rotate(90deg);
+    }
+
+    .sidebar-submenu {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: 4px 0 8px 16px;
+    }
+
+    .sidebar-submenu[hidden] {
+      display: none;
+    }
+
+    .sidebar-submenu a {
+      display: flex;
+      align-items: center;
+      min-height: 42px;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .sidebar-link {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--color-heading);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .sidebar-arrow {
+      color: var(--color-rose);
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .sidebar-divider {
+      width: 100%;
+      height: 1px;
+      flex-shrink: 0;
+      background: var(--color-border);
+    }
+
+    /* Appointment button */
+
+    .sidebar-appointment {
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: var(--radius-button);
+      background: var(--color-rose);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Open state */
+
+    .mobile-sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    .sidebar-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
   }
 </style>
