@@ -1,45 +1,83 @@
 ---
 const bookingUrl = "https://alexandrithaus.sviigo.site";
 
-const navigation = [
-  { label: "Behandlungen", href: "#treatments" },
-  { label: "Vorbereitung & Nachsorge", href: "#preparation" },
-  { label: "Ablauf", href: "#procedure" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Bewertungen", href: "#bewertungen" },
-];
-
 const contact = {
-  address: "Adresse wird ergänzt",
-  phone: "",
-  email: "",
-  instagram: "",
-  whatsapp: "",
+  street: "Langenweg 35",
+  city: "88131 Lindau (Bodensee)",
+  phone: "+49 160 97759517",
+  instagram: "https://www.instagram.com/alexandrithaus/",
+  whatsapp: "https://wa.me/4916097759517",
   tiktok: "",
 };
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${contact.street}, ${contact.city}`,
+)}`;
+
+const navigation = [
+  {
+    label: "Über uns",
+    href: "#about",
+    desktopOnly: true,
+  },
+  {
+    label: "Warum wir?",
+    href: "#why",
+  },
+  {
+    label: "Behandlungen",
+    href: "#treatments",
+  },
+  {
+    label: "Ablauf",
+    href: "#procedure",
+    desktopOnly: true,
+  },
+  {
+    label: "Vorbereitung",
+    href: "#preparation",
+    mobileOnly: true,
+  },
+  {
+    label: "FAQ",
+    href: "#faq",
+  },
+  {
+    label: "Bewertungen",
+    href: "#bewertungen",
+  },
+];
+
+const openingHours = [
+  {
+    day: "Montag–Samstag",
+    hours: "09:00–20:00 Uhr",
+  },
+  {
+    day: "Sonntag",
+    hours: "09:00–18:00 Uhr",
+  },
+];
 
 const socials = [
   {
     name: "Instagram",
     url: contact.instagram,
-    icon: "instagram",
+    icon: "/image/Instagram_logo.svg",
+    mobileOnly: false,
   },
   {
     name: "WhatsApp",
     url: contact.whatsapp,
-    icon: "whatsapp",
+    icon: "/image/whatsapp_logo.svg",
+    mobileOnly: true,
   },
   {
     name: "TikTok",
     url: contact.tiktok,
-    icon: "tiktok",
+    icon: "",
+    mobileOnly: false,
   },
-];
-
-const openingHours = [
-  { day: "Montag – Freitag", hours: "Nach Vereinbarung" },
-  { day: "Samstag", hours: "Nach Vereinbarung" },
-  { day: "Sonntag", hours: "Geschlossen" },
 ];
 
 const currentYear = new Date().getFullYear();
@@ -48,103 +86,110 @@ const currentYear = new Date().getFullYear();
 <footer class="footer" id="footer">
   <div class="footer-inner">
     <div class="footer-main">
-      <!-- LOGO / BRAND -->
+      <!-- LOGO -->
 
       <div class="footer-brand">
-        <div class="footer-brand-top">
-          <a href="/" class="footer-logo">
-            Alexandrit<span>Haus</span>
+        <a href="/" class="footer-logo">
+          <img src="/image/logo.svg" alt="AlexandritHaus – Laser & Beauty" />
+        </a>
+      </div>
+
+      <!-- CONTACT -->
+
+      <div class="footer-contact-column">
+        <h3 class="desktop-contact-title">Kontakt</h3>
+
+        <address class="footer-contact">
+          <p class="footer-address">
+            {contact.street},
+            <br />
+            {contact.city}
+          </p>
+
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="route-link"
+          >
+            Route planen
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M6 3H3V13H13V10M8 3H13V8M13 3L6 10"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </a>
 
-          <!-- MOBILE SOCIALS -->
+          <div class="footer-phone">
+            <h3 class="mobile-contact-title">Kontakt</h3>
 
-          <div class="footer-socials">
-            {socials.map((social) => {
-              const Tag = social.url ? "a" : "span";
+            <span class="phone-label">Telefon</span>
 
-              return (
-                <Tag
-                  href={social.url || undefined}
-                  target={social.url ? "_blank" : undefined}
-                  rel={social.url ? "noopener noreferrer" : undefined}
-                  class:list={[
-                    "footer-social-link",
-                    { "social-disabled": !social.url },
-                  ]}
-                  aria-label={social.name}
-                  title={
-                    social.url ? social.name : `${social.name} – Link folgt`
-                  }
-                >
-                  {social.icon === "instagram" && (
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <rect
-                        x="3"
-                        y="3"
-                        width="18"
-                        height="18"
-                        rx="5"
-                        stroke="currentColor"
-                        stroke-width="1.6"
-                      />
-                      <circle
-                        cx="12"
-                        cy="12"
-                        r="4"
-                        stroke="currentColor"
-                        stroke-width="1.6"
-                      />
-                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-                    </svg>
-                  )}
+            <div class="phone-links">
+              <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>
+                {contact.phone}
+              </a>
 
-                  {social.icon === "whatsapp" && (
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                      />
-                      <path
-                        d="M9 8.5c.5 3 2.5 5 5.5 6l1.5-1.5 2 1c-.5 2-2 3-4 2-3-1-6-4-7-7-.5-2 .5-3.5 2-4l1 2-1 1.5Z"
-                        stroke="currentColor"
-                        stroke-width="1.2"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  )}
-
-                  {social.icon === "tiktok" && (
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        d="M14 3v11a4 4 0 1 1-4-4m4-7c.5 3 2.5 5 6 5"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                      />
-                    </svg>
-                  )}
-                </Tag>
-              );
-            })}
+              <a
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mobile-whatsapp"
+              >
+                / WhatsApp
+              </a>
+            </div>
           </div>
-        </div>
 
-        <p>
-          Ihr Studio für professionelle Beauty-Behandlungen und individuelle
-          Pflege.
-        </p>
+          <a
+            href={contact.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="desktop-whatsapp"
+          >
+            <img src="/image/whatsapp_logo.svg" alt="" />
+
+            <span>WhatsApp schreiben</span>
+          </a>
+        </address>
+      </div>
+
+      <!-- OPENING HOURS -->
+
+      <div class="footer-hours">
+        <h3>Öffnungszeiten</h3>
+
+        <div class="opening-hours">
+          {openingHours.map((item) => (
+            <p>
+              {item.day} {item.hours}
+            </p>
+          ))}
+        </div>
       </div>
 
       <!-- NAVIGATION -->
 
-      <div class="footer-column footer-navigation">
-        <h3>Navigation</h3>
+      <div class="footer-navigation">
+        <h3>Links</h3>
 
         <nav aria-label="Footer Navigation">
           <ul>
             {navigation.map((item) => (
-              <li>
+              <li
+                class:list={[
+                  {
+                    "desktop-only": item.desktopOnly,
+                    "mobile-only": item.mobileOnly,
+                    "nav-treatments": item.href === "#treatments",
+                    "nav-why": item.href === "#why",
+                  },
+                ]}
+              >
                 <a href={item.href}>{item.label}</a>
               </li>
             ))}
@@ -152,49 +197,44 @@ const currentYear = new Date().getFullYear();
         </nav>
       </div>
 
-      <!-- CONTACT -->
+      <!-- SOCIAL MEDIA -->
 
-      <div class="footer-column footer-contact-column">
-        <h3>Kontakt</h3>
+      <div class="footer-social-column">
+        <h3>Folgen Sie uns</h3>
 
-        <address class="footer-contact">
-          <p>{contact.address}</p>
+        <div class="footer-socials">
+          {socials.map((social) => {
+            const Tag = social.url ? "a" : "span";
 
-          {contact.phone && (
-            <a href={`tel:${contact.phone.replace(/[\s()-]/g, "")}`}>
-              {contact.phone}
-            </a>
-          )}
-
-          {contact.email && (
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          )}
-
-          {contact.instagram && (
-            <a
-              href={contact.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="desktop-instagram"
-            >
-              Instagram ↗
-            </a>
-          )}
-        </address>
-      </div>
-
-      <!-- OPENING HOURS -->
-
-      <div class="footer-column footer-hours">
-        <h3>Öffnungszeiten</h3>
-
-        <div class="opening-hours">
-          {openingHours.map((item) => (
-            <div class="hours-row">
-              <span>{item.day}</span>
-              <span>{item.hours}</span>
-            </div>
-          ))}
+            return (
+              <Tag
+                href={social.url || undefined}
+                target={social.url ? "_blank" : undefined}
+                rel={social.url ? "noopener noreferrer" : undefined}
+                class:list={[
+                  "footer-social-link",
+                  {
+                    "mobile-only": social.mobileOnly,
+                    "social-disabled": !social.url,
+                  },
+                ]}
+                aria-label={social.name}
+                title={social.url ? social.name : `${social.name} – Link folgt`}
+              >
+                {social.icon ? (
+                  <img src={social.icon} alt="" />
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M16.6 3c.4 2.5 1.8 4 4.4 4.3v3.4a9 9 0 0 1-4.4-1.4v6.2a6 6 0 1 1-6-6h.9v3.5a2.7 2.7 0 1 0 1.7 2.5V3h3.4Z" />
+                  </svg>
+                )}
+              </Tag>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -202,15 +242,20 @@ const currentYear = new Date().getFullYear();
     <!-- FOOTER BOTTOM -->
 
     <div class="footer-bottom">
-      <p>© {currentYear} AlexandritHaus. Alle Rechte vorbehalten.</p>
+      <p class="footer-copyright">© {currentYear} AlexandritHaus</p>
 
-      <div class="footer-legal">
+      <nav class="footer-legal" aria-label="Rechtliche Informationen">
         <a href="/impressum">Impressum</a>
         <a href="/datenschutz">Datenschutz</a>
-      </div>
+        <a href="/agb">AGB</a>
+      </nav>
+
+      <a href="#" class="footer-back-top">
+        Nach oben ↑
+      </a>
     </div>
 
-    <!-- MOBILE BOOKING BUTTON -->
+    <!-- TABLET AND MOBILE BOOKING -->
 
     <a
       href={bookingUrl}
@@ -230,14 +275,18 @@ const currentYear = new Date().getFullYear();
 
   .footer {
     width: 100%;
-    padding: 65px 60px 25px;
-    box-sizing: border-box;
-    background: #e8dfe2;
-    color: #292929;
+    padding: 40px 40px 24px;
+
+    background: #f2e3e3;
+    color: var(--color-heading, #250702);
+
+    font-family: var(--font-body, "Manrope", sans-serif);
+    scroll-margin-top: 100px;
   }
 
   .footer-inner {
-    max-width: 1320px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
   }
 
@@ -245,74 +294,72 @@ const currentYear = new Date().getFullYear();
 
   .footer-main {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-    gap: 45px;
-    padding-bottom: 55px;
+
+    grid-template-columns:
+      1.1fr
+      1.1fr
+      1.45fr
+      0.75fr
+      0.85fr;
+
+    align-items: start;
+    gap: 35px;
+
+    min-height: 400px;
+    padding-bottom: 60px;
   }
 
   .footer-main > div {
     min-width: 0;
   }
 
-  /* BRAND */
+  /* LOGO */
 
   .footer-logo {
-    display: inline-block;
-    margin-bottom: 20px;
-    color: #292929;
-    font-size: 27px;
-    font-weight: 600;
-    text-decoration: none;
-    letter-spacing: -0.5px;
+    display: block;
+    width: 175px;
+    max-width: 100%;
   }
 
-  .footer-logo span {
-    color: #a87889;
+  .footer-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
-  .footer-brand p {
-    max-width: 260px;
-    margin: 0;
-    color: #666;
-    font-size: 13px;
-    line-height: 1.7;
+  /* GENERAL TEXT */
+
+  .footer h3 {
+    margin: 0 0 20px;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    color: var(--color-heading, #250702);
   }
 
-  /* MOBILE SOCIALS — HIDDEN ON DESKTOP */
-
-  .footer-socials {
-    display: none;
-  }
-
-  /* COLUMNS */
-
-  .footer-column h3 {
-    margin: 0 0 22px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #292929;
-  }
-
-  .footer-column ul {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-
-  .footer-column a {
-    color: #555;
-    font-size: 13px;
+  .footer p,
+  .footer a,
+  .phone-label {
+    font-size: 16px;
     line-height: 1.5;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-    transition: color 0.2s;
   }
 
-  .footer-column a:hover {
-    color: #a87889;
+  .footer p {
+    margin: 0;
+  }
+
+  .footer a {
+    color: var(--color-text, #65464a);
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+  }
+
+  .footer a:hover {
+    color: #a96075;
   }
 
   /* CONTACT */
@@ -321,15 +368,56 @@ const currentYear = new Date().getFullYear();
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 16px;
+
     font-style: normal;
+    color: var(--color-text, #65464a);
   }
 
-  .footer-contact p {
-    margin: 0;
-    color: #555;
-    font-size: 13px;
-    line-height: 1.5;
+  .footer-address {
+    line-height: 1.4;
+  }
+
+  .route-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .route-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .footer-phone {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .phone-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .desktop-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .desktop-whatsapp img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .mobile-contact-title,
+  .mobile-whatsapp {
+    display: none;
   }
 
   /* OPENING HOURS */
@@ -337,55 +425,97 @@ const currentYear = new Date().getFullYear();
   .opening-hours {
     display: flex;
     flex-direction: column;
+    gap: 2px;
+
+    color: var(--color-text, #65464a);
+  }
+
+  .opening-hours p {
+    font-size: 15px;
+  }
+
+  /* NAVIGATION */
+
+  .footer-navigation ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-navigation a {
+    display: inline-block;
+  }
+
+  /* SOCIAL MEDIA */
+
+  .footer-socials {
+    display: flex;
+    align-items: center;
     gap: 14px;
   }
 
-  .hours-row {
+  .footer-social-link {
     display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    color: #555;
-    font-size: 12px;
-    line-height: 1.5;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    color: #87495e;
   }
 
-  .hours-row span:last-child {
-    text-align: right;
+  .footer-social-link img,
+  .footer-social-link svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .social-disabled {
+    cursor: default;
+  }
+
+  .footer .mobile-only {
+    display: none;
   }
 
   /* FOOTER BOTTOM */
 
   .footer-bottom {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 20px;
-    padding-top: 22px;
-    border-top: 1px solid #cdbfc3;
+
+    padding-top: 14px;
+    border-top: 1px solid #d8c5c8;
   }
 
-  .footer-bottom p {
-    margin: 0;
-    color: #777;
-    font-size: 12px;
+  .footer-bottom p,
+  .footer-bottom a {
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   .footer-legal {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
   }
 
-  .footer-legal a {
-    color: #666;
-    font-size: 12px;
-    text-decoration: none;
+  .footer-back-top {
+    justify-self: end;
+    white-space: nowrap;
   }
-
-  .footer-legal a:hover {
-    color: #a87889;
-  }
-
-  /* MOBILE BOOKING — HIDDEN ON DESKTOP */
 
   .footer-booking-button {
     display: none;
@@ -395,14 +525,188 @@ const currentYear = new Date().getFullYear();
      TABLET
      ========================= */
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .footer {
-      padding: 50px 30px 25px;
+      padding: 20px 32px 12px;
+    }
+
+    .footer-inner {
+      max-width: 770px;
     }
 
     .footer-main {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.7fr;
+
+      grid-template-areas:
+        "brand socials"
+        "contact navigation"
+        "hours navigation";
+
+      align-items: start;
+      column-gap: 30px;
+      row-gap: 14px;
+
+      min-height: 0;
+      padding-bottom: 14px;
+    }
+
+    .footer-brand {
+      grid-area: brand;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo {
+      width: 110px;
+    }
+
+    .footer-contact-column {
+      grid-area: contact;
+    }
+
+    .footer-hours {
+      grid-area: hours;
+    }
+
+    .footer-navigation {
+      grid-area: navigation;
+    }
+
+    .footer-social-column {
+      grid-area: socials;
+      justify-self: end;
+      align-self: start;
+      padding-top: 12px;
+    }
+
+    .footer-social-column h3 {
+      display: none;
+    }
+
+    .footer-socials {
+      gap: 12px;
+    }
+
+    .footer-social-link {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* TEXT */
+
+    .footer h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .footer p,
+    .footer a {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* CONTACT */
+
+    .footer-contact {
+      gap: 12px;
+    }
+
+    .desktop-contact-title,
+    .route-link,
+    .phone-label,
+    .desktop-whatsapp {
+      display: none;
+    }
+
+    .mobile-contact-title {
+      display: block;
+    }
+
+    .mobile-whatsapp {
+      display: inline;
+    }
+
+    .footer-phone {
+      gap: 0;
+    }
+
+    /* NAVIGATION */
+
+    .footer .desktop-only {
+      display: none;
+    }
+
+    .footer .mobile-only {
+      display: revert;
+    }
+
+    .footer-social-link.mobile-only {
+      display: flex;
+    }
+
+    .footer-navigation ul {
+      gap: 3px;
+    }
+
+    .nav-treatments {
+      order: -2;
+    }
+
+    .nav-why {
+      order: -1;
+    }
+
+    /* BOTTOM */
+
+    .footer-bottom {
+      display: flex;
+      justify-content: flex-end;
+
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .footer-copyright,
+    .footer-back-top {
+      display: none;
+    }
+
+    .footer-legal {
+      gap: 16px;
+      justify-content: flex-end;
+    }
+
+    .footer-legal a {
+      font-size: 14px;
+    }
+
+    /* BOOKING */
+
+    .footer-booking-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+      min-height: 40px;
+      margin-top: 8px;
+      padding: 10px 16px;
+
+      border-radius: 50px;
+      background: var(--color-rose, #c27e8f);
+      color: #ffffff !important;
+
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-align: center;
+
+      transition: background 0.2s ease;
+    }
+
+    .footer-booking-button:hover {
+      background: var(--color-rose-hover, #a96075);
     }
   }
 
@@ -410,11 +714,9 @@ const currentYear = new Date().getFullYear();
      MOBILE
      ========================= */
 
-  @media (max-width: 600px) {
+  @media (max-width: 700px) {
     .footer {
-      padding: 24px 16px 20px;
-      background: #292929;
-      color: #ffffff;
+      padding: 20px 20px 80px;
     }
 
     .footer-inner {
@@ -423,216 +725,104 @@ const currentYear = new Date().getFullYear();
     }
 
     .footer-main {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      padding-bottom: 20px;
-    }
+      grid-template-columns: 1fr auto;
 
-    /* MOBILE BLOCK ORDER */
+      grid-template-areas:
+        "brand socials"
+        "contact contact"
+        "hours hours"
+        "navigation navigation";
+
+      column-gap: 12px;
+      row-gap: 20px;
+
+      padding-bottom: 36px;
+    }
 
     .footer-brand {
-      order: 1;
-    }
-
-    .footer-contact-column {
-      order: 2;
-    }
-
-    .footer-hours {
-      order: 3;
-    }
-
-    .footer-navigation {
-      order: 4;
-    }
-
-    /* LOGO AND SOCIALS */
-
-    .footer-brand-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 0;
     }
 
     .footer-logo {
-      margin: 0;
-      color: #ffffff;
-      font-size: 22px;
-      font-weight: 600;
+      width: 90px;
     }
 
-    .footer-logo span {
-      color: #e5cdd2;
+    .footer-social-column {
+      padding-top: 10px;
     }
-
-    .footer-brand p {
-      max-width: 280px;
-      color: #d4d4d4;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    /* SOCIAL ICONS */
 
     .footer-socials {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
     }
 
     .footer-social-link {
-      width: 32px;
-      height: 32px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .footer-social-link svg {
       width: 21px;
       height: 21px;
     }
 
-    .social-disabled {
-      opacity: 0.6;
-    }
-
-    .desktop-instagram {
-      display: none;
-    }
-
-    /* MOBILE COLUMNS */
-
-    .footer-column h3 {
-      margin: 0 0 10px;
-      color: #ffffff;
+    .footer h3 {
+      margin-bottom: 8px;
       font-size: 15px;
-      font-weight: 600;
     }
 
-    .footer-column ul {
-      gap: 8px;
-    }
-
-    .footer-column a {
-      color: #d4d4d4;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    /* MOBILE CONTACT */
-
-    .footer-contact {
-      gap: 6px;
-    }
-
-    .footer-contact p {
-      color: #d4d4d4;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    /* MOBILE OPENING HOURS */
-
-    .opening-hours {
-      gap: 7px;
-    }
-
-    .hours-row {
-      color: #d4d4d4;
-      font-size: 12px;
-      gap: 12px;
-      line-height: 1.6;
-    }
-
-    /* MOBILE BOTTOM */
-
-    .footer-bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid #555555;
-    }
-
-    .footer-bottom p {
-      color: #bdbdbd;
-      font-size: 11px;
+    .footer p,
+    .footer a {
+      font-size: 13px;
       line-height: 1.5;
     }
 
-    .footer-legal {
-      display: flex;
-      flex-wrap: wrap;
+    .footer-contact {
       gap: 18px;
     }
 
-    .footer-legal a {
-      color: #d4d4d4;
-      font-size: 12px;
+    .footer-navigation ul {
+      gap: 3px;
     }
 
-    /* MOBILE BOOKING BUTTON */
+    .footer-bottom {
+      justify-content: flex-end;
+    }
+
+    .footer-legal {
+      gap: 14px;
+    }
+
+    .footer-legal a {
+      font-size: 12px;
+    }
 
     .footer-booking-button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      width: 100%;
       min-height: 44px;
       margin-top: 20px;
-      padding: 12px 16px;
-      box-sizing: border-box;
 
-      background: #e5cdd2;
-      color: #292929;
-      border-radius: 30px;
-
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-decoration: none;
-    }
-
-    .footer-booking-button:hover {
-      background: #d7bdc3;
+      font-size: 13px;
+      letter-spacing: 1px;
     }
   }
 
-  /* =========================
-     SMALL PHONES
-     ========================= */
+  /* SMALL MOBILE */
 
-  @media (max-width: 380px) {
+  @media (max-width: 360px) {
     .footer {
-      padding: 20px 12px 16px;
-    }
-
-    .footer-logo {
-      font-size: 20px;
+      padding-inline: 12px;
     }
 
     .footer-socials {
-      gap: 4px;
+      gap: 8px;
     }
 
-    .footer-social-link {
-      width: 28px;
-      height: 32px;
+    .footer-legal {
+      gap: 12px;
     }
 
-    .footer-social-link svg {
-      width: 19px;
-      height: 19px;
+    .footer-legal a {
+      font-size: 11px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer a {
+      transition: none;
     }
   }
 </style>

@@ -1,52 +1,75 @@
 ---
+const iconPath = "/images/faq";
+
 const questions = [
   {
     question: "Ist die Laserhaarentfernung schmerzhaft?",
-    answer:
-      "Die Behandlung wird individuell angepasst. Dank moderner Lasertechnologie kann die Behandlung angenehm und schonend durchgeführt werden.",
+    answer: [
+      "Dank der modernen Moveo-Technologie und Kontaktkühlung kann die Behandlung besonders schonend durchgeführt werden.",
+      "Das individuelle Empfinden kann je nach Hauttyp und Behandlungszone unterschiedlich sein.",
+    ],
   },
   {
-    question: "Wie viele Behandlungen sind notwendig?",
-    answer:
-      "Die Anzahl der Behandlungen hängt von Hauttyp, Haarstruktur und Behandlungszone ab. Im persönlichen Beratungsgespräch erstellen wir einen individuellen Behandlungsplan.",
+    question: "Wie viele Behandlungen brauche ich – und wie oft?",
+    answer: [
+      "In der Regel sind 6–10 Behandlungen erforderlich, um ein langanhaltendes und sichtbares Ergebnis zu erzielen.",
+      "Die genaue Anzahl hängt von verschiedenen Faktoren ab, z. B. vom Haut- und Haartyp, der behandelten Körperzone, dem Haarwachstumszyklus und individuellen hormonellen Einflüssen.",
+    ],
+    note: "Die Anzahl und die Abstände der Behandlungen werden individuell abgestimmt.",
   },
   {
-    question: "Für welche Hauttypen ist die Behandlung geeignet?",
-    answer:
-      "Die Eignung hängt unter anderem vom Hauttyp und der Haarfarbe ab. Wir prüfen dies vor der Behandlung individuell.",
+    question: "Sind die Haare danach für immer weg?",
+    answer: [
+      "Die Laser-Haarentfernung ermöglicht eine langfristige Reduktion des Haarwachstums.",
+      "Je nach individuellen Faktoren können weitere Auffrischungsbehandlungen erforderlich sein.",
+    ],
   },
   {
-    question: "Was muss ich vor der Behandlung beachten?",
-    answer:
-      "Bitte beachten Sie unsere Empfehlungen zur Vorbereitung. Alle wichtigen Informationen finden Sie in unserem Bereich Vorbereitung und Nachsorge.",
+    question: "Funktioniert der Laser auch bei hellen Haaren?",
+    answer: [
+      "Die Wirksamkeit der Behandlung hängt unter anderem von der Haarfarbe und dem Melaningehalt der Haare ab.",
+      "Bei einem persönlichen Beratungsgespräch prüfen wir, ob die Behandlung für Sie geeignet ist.",
+    ],
+  },
+  {
+    question: "Ist die Behandlung sicher?",
+    answer: [
+      "Vor jeder Behandlung werden Ihr Hauttyp und Ihre individuellen Voraussetzungen berücksichtigt.",
+      "Bitte beachten Sie unsere Empfehlungen zur Vorbereitung und Nachsorge.",
+    ],
   },
 ];
 ---
 
-<section class="faq-section" id="faq">
+<section class="faq-section" id="faq" aria-labelledby="faq-title">
   <div class="faq-inner">
-    <h2>FAQ</h2>
+    <h2 id="faq-title">FAQ</h2>
 
     <div class="faq-list">
-      {questions.map((item) => (
-        <details class="faq-item">
+      {questions.map((item, index) => (
+        <details class="faq-item" open={index === 0}>
           <summary>
             <span class="faq-question">{item.question}</span>
 
             <span class="faq-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 5V19M5 12H19"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
+              <img class="icon-plus" src={`${iconPath}/plus.svg`} alt="" />
+
+              <img class="icon-minus" src={`${iconPath}/minus.svg`} alt="" />
             </span>
           </summary>
 
           <div class="faq-answer">
-            <p>{item.answer}</p>
+            {item.answer.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+
+            {item.note && (
+              <div class="faq-note">
+                <img src={`${iconPath}/info.svg`} alt="" aria-hidden="true" />
+
+                <p>{item.note}</p>
+              </div>
+            )}
           </div>
         </details>
       ))}
@@ -61,23 +84,28 @@ const questions = [
 
   .faq-section {
     width: 100%;
-    padding: 25px 60px 80px;
-    box-sizing: border-box;
-    background: #ffffff;
+    padding: 60px 40px;
+    background: var(--color-background, #fff9f5);
+    font-family: var(--font-body, "Manrope", sans-serif);
+    color: var(--color-heading, #250702);
+    scroll-margin-top: 100px;
   }
 
   .faq-inner {
-    max-width: 1320px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
   }
 
   /* HEADING */
 
   .faq-inner h2 {
-    margin: 0 0 20px;
-    color: #292929;
-    font-size: 26px;
-    font-weight: 500;
+    margin: 0 0 30px;
+    font-family: var(--font-heading, "Prata", serif);
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-heading, #250702);
   }
 
   /* FAQ LIST */
@@ -85,42 +113,44 @@ const questions = [
   .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 15px;
   }
 
   /* FAQ ITEM */
 
   .faq-item {
     width: 100%;
-    background: #dedede;
-    border-radius: 30px;
+    min-width: 0;
     overflow: hidden;
-    transition: background 0.2s;
-  }
 
-  .faq-item[open] {
-    background: #f2e9ec;
+    border: 1px solid #87495e;
     border-radius: 20px;
+    background: #ffffff;
   }
 
   /* QUESTION */
 
   .faq-item summary {
-    min-height: 44px;
-    padding: 12px 20px;
-    box-sizing: border-box;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 24px;
 
-    color: #292929;
-    font-size: 14px;
+    min-height: 105px;
+    padding: 24px 30px;
+
+    background: #ffffff;
+    color: var(--color-heading, #250702);
+
+    font-size: 24px;
     font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
 
     cursor: pointer;
     list-style: none;
+
+    transition: background 0.2s ease;
   }
 
   .faq-item summary::-webkit-details-marker {
@@ -131,176 +161,259 @@ const questions = [
     content: "";
   }
 
+  .faq-item summary:hover {
+    background: #fff2f2;
+  }
+
+  .faq-item[open] summary {
+    background: #fff2f2;
+    border-bottom: 1px solid #eed9d9;
+  }
+
   .faq-question {
     flex: 1;
     min-width: 0;
+    overflow-wrap: break-word;
   }
 
-  /* PLUS ICON */
+  /* PLUS AND MINUS ICONS */
 
   .faq-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
 
-    transition: transform 0.2s;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
   }
 
-  .faq-icon svg {
-    width: 18px;
-    height: 18px;
+  .faq-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
-  .faq-item[open] .faq-icon {
-    transform: rotate(45deg);
+  .icon-plus {
+    display: block;
+  }
+
+  .icon-minus {
+    display: none;
+  }
+
+  .faq-item[open] .icon-plus {
+    display: none;
+  }
+
+  .faq-item[open] .icon-minus {
+    display: block;
   }
 
   /* ANSWER */
 
   .faq-answer {
-    padding: 0 50px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 24px 30px;
   }
 
-  .faq-answer p {
-    max-width: 800px;
+  .faq-answer > p {
     margin: 0;
-    color: #666666;
-    font-size: 13px;
-    line-height: 1.7;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--color-text, #65464a);
   }
 
-  /* KEYBOARD ACCESSIBILITY */
+  /* INFORMATION NOTE */
+
+  .faq-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fcefed;
+  }
+
+  .faq-note img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .faq-note p {
+    margin: 0;
+    color: #87495e;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ACCESSIBILITY */
 
   .faq-item summary:focus-visible {
-    outline: 2px solid #805665;
-    outline-offset: -3px;
-    border-radius: inherit;
+    outline: 2px solid #87495e;
+    outline-offset: -4px;
+    border-radius: 16px;
   }
 
   /* =========================
      TABLET
      ========================= */
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .faq-section {
-      padding: 30px;
+      padding: 40px 32px;
     }
-  }
-
-  /* =========================
-     MOBILE — FIGMA
-     ========================= */
-
-  @media (max-width: 600px) {
-    .faq-section {
-      width: 100%;
-      padding: 18px 10px 28px;
-      background: #ffffff;
-    }
-
-    .faq-inner {
-      width: 100%;
-      max-width: 100%;
-    }
-
-    /* HEADING */
 
     .faq-inner h2 {
-      margin: 0 0 12px;
-      font-size: 23px;
-      font-weight: 600;
-      line-height: 1.2;
+      margin-bottom: 15px;
+
+      font-family: var(--font-body, "Manrope", sans-serif);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.3;
     }
 
-    /* FAQ LIST */
-
     .faq-list {
-      display: flex;
-      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid #eed9d9;
+      border-radius: 16px;
+    }
+
+    .faq-item summary {
+      min-height: 46px;
+      padding: 9px 14px;
+      gap: 12px;
+
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: none;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .faq-answer {
+      gap: 10px;
+      padding: 12px 14px 14px;
+    }
+
+    .faq-answer > p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .faq-note {
+      padding: 9px 10px;
       gap: 8px;
     }
 
-    /* PINK ROUNDED ITEMS */
-
-    .faq-item {
-      width: 100%;
-      border-radius: 22px;
-      background: #e6d0d5;
-    }
-
-    .faq-item[open] {
-      border-radius: 16px;
-      background: #f0dfe2;
-    }
-
-    /* QUESTION */
-
-    .faq-item summary {
-      min-height: 42px;
-      padding: 11px 14px;
-
-      gap: 10px;
-
-      font-size: 11px;
-      font-weight: 500;
+    .faq-note p {
+      font-size: 12px;
       line-height: 1.4;
-    }
-
-    .faq-question {
-      flex: 1;
-    }
-
-    /* ICON */
-
-    .faq-icon {
-      width: 18px;
-      height: 18px;
-    }
-
-    .faq-icon svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    /* ANSWER */
-
-    .faq-answer {
-      padding: 0 14px 14px;
-    }
-
-    .faq-answer p {
-      max-width: 100%;
-      font-size: 11px;
-      line-height: 1.55;
-      color: #555555;
     }
   }
 
   /* =========================
-     SMALL PHONES
+     MOBILE
      ========================= */
 
-  @media (max-width: 380px) {
+  @media (max-width: 700px) {
     .faq-section {
-      padding-left: 10px;
-      padding-right: 10px;
+      padding: 20px;
+    }
+
+    .faq-inner {
+      max-width: 100%;
+    }
+
+    .faq-inner h2 {
+      margin-bottom: 12px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .faq-list {
+      gap: 9px;
     }
 
     .faq-item summary {
-      padding: 10px 12px;
-      font-size: 10px;
+      min-height: 44px;
+      padding: 8px 10px;
+      gap: 8px;
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
     }
 
     .faq-answer {
-      padding: 0 12px 12px;
+      padding: 12px 10px;
+      gap: 10px;
     }
 
-    .faq-answer p {
-      font-size: 10px;
+    .faq-answer > p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .faq-note {
+      padding: 8px;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .faq-note img {
+      width: 25px;
+      height: 25px;
+    }
+
+    .faq-note p {
+      font-size: 11px;
+      line-height: 1.5;
+    }
+  }
+
+  /* =========================
+     SMALL MOBILE
+     ========================= */
+
+  @media (max-width: 360px) {
+    .faq-section {
+      padding-inline: 12px;
+    }
+
+    .faq-item summary {
+      font-size: 13px;
+    }
+
+    .faq-answer > p {
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item summary {
+      transition: none;
     }
   }
 </style>

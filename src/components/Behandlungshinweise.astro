@@ -1,4 +1,7 @@
 ---
+const bookingUrl = "https://alexandrithaus.sviigo.site";
+const whatsappUrl = "https://wa.me/4916097759517";
+
 const contraindications = [
   "Bei bestimmten Hauterkrankungen oder akuten Hautentzündungen",
   "Bei Einnahme bestimmter lichtempfindlich machender Medikamente",
@@ -7,160 +10,647 @@ const contraindications = [
 ];
 ---
 
-<section class="treatment-notes">
+<section
+  class="treatment-notes"
+  id="treatment-notes"
+  aria-labelledby="notes-title"
+>
   <div class="notes-inner">
-    <h2>Wann ist eine Behandlung nicht möglich?</h2>
+    <!-- HEADING -->
+
+    <div class="notes-heading">
+      <span class="notes-eyebrow">WICHTIGE HINWEISE</span>
+
+      <h2 id="notes-title">
+        Wann ist eine Behandlung
+        <span class="heading-break"></span>
+        nicht <span class="gold-underline">möglich?</span>
+      </h2>
+    </div>
+
+    <!-- CARD -->
 
     <div class="notes-card">
-      <p class="notes-intro">
-        In bestimmten Situationen sollte auf eine Laserbehandlung verzichtet
-        werden oder zunächst eine fachliche Abklärung erfolgen.
-      </p>
+      <!-- DECORATIVE LOTUS -->
 
-      <ul class="notes-list">
-        {contraindications.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
+      <img
+        src="/images/notes/lotus.svg"
+        class="notes-lotus"
+        alt=""
+        aria-hidden="true"
+      />
 
-      <div class="notes-footer">
-        <h3>Immer noch unsicher?</h3>
+      <!-- CARD CONTENT -->
 
-        <a href="#booking" class="consultation-button">
-          BERATUNGSTERMIN BUCHEN
-          <span aria-hidden="true">→</span>
-        </a>
+      <div class="notes-content">
+        <p class="notes-intro">
+          In bestimmten Situationen sollte auf eine Laserbehandlung verzichtet
+          werden oder zunächst eine fachliche Abklärung erfolgen.
+        </p>
+
+        <ul class="notes-list">
+          {contraindications.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <!-- FOOTER -->
+
+        <div class="notes-footer">
+          <h3>Immer noch unsicher?</h3>
+
+          <!-- DESKTOP BUTTON -->
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="consultation-button whatsapp-button"
+          >
+            <img src="/image/whatsapp_logo.svg" alt="" aria-hidden="true" />
+            BERATUNG PER WHATSAPP
+          </a>
+
+          <!-- TABLET / MOBILE BUTTON -->
+
+          <a
+            href={bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="consultation-button booking-button"
+          >
+            BERATUNGSTERMIN BUCHEN
+            <svg viewBox="0 0 25 25" fill="none" aria-hidden="true">
+              <path
+                d="M3 12.5H21M14 5.5L21 12.5L14 19.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
+  /* =========================
+     DESKTOP
+     ========================= */
+
   .treatment-notes {
     width: 100%;
-    padding: 30px 60px 35px;
+    padding: 40px 40px 70px;
     box-sizing: border-box;
-    background: #fff;
+
+    background: var(--color-background, #fff9f5);
+    font-family: var(--font-body, "Manrope", sans-serif);
+
+    scroll-margin-top: 100px;
   }
 
   .notes-inner {
-    max-width: 1320px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
   }
 
-  .notes-inner h2 {
-    margin: 0 0 18px;
-    color: #292929;
-    font-size: 25px;
-    font-weight: 500;
+  /* HEADING */
+
+  .notes-heading {
+    margin-bottom: 60px;
   }
 
-  .notes-card {
-    width: 100%;
-    min-height: 170px;
-    padding: 24px 30px;
-    box-sizing: border-box;
+  .notes-eyebrow {
+    display: none;
+  }
 
-    background: #d8c3c6;
-    border-radius: 8px;
+  .notes-heading h2 {
+    margin: 0;
+
+    font-family: var(--font-body, "Manrope", sans-serif);
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.3;
+
+    color: var(--color-heading, #250702);
+  }
+
+  .heading-break {
+    display: none;
+  }
+
+  /* GOLD UNDERLINE */
+
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .gold-underline::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -16px;
+
+    height: 12px;
+
+    border-top: 2px solid #d6b477;
+    border-radius: 50%;
+    transform: rotate(-1deg);
+
+    pointer-events: none;
+  }
+
+  /* CARD */
+
+  .notes-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 575px;
+    padding: 50px 38px;
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+
+    border: 1px solid #d8c5c8;
+    border-radius: 16px;
+
+    background: linear-gradient(
+      145deg,
+      #f7eeee 0%,
+      #ecd8d9 55%,
+      #ecd8d9 75%,
+      #fffaf8 100%
+    );
+
+    overflow: hidden;
   }
+
+  /* DECORATIVE LOTUS */
+
+  .notes-lotus {
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    display: block;
+
+    width: 380px;
+    max-width: 40%;
+    height: auto;
+
+    object-fit: contain;
+
+    opacity: 1;
+    z-index: 0;
+
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* CONTENT ABOVE LOTUS */
+
+  .notes-content {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* INTRO */
 
   .notes-intro {
-    margin: 0 0 18px;
-    color: #292929;
-    font-size: 13px;
-    line-height: 1.5;
+    max-width: 1100px;
+    margin: 0 0 45px;
+
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.45;
+
+    color: var(--color-heading, #250702);
   }
 
+  /* LIST */
+
   .notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
     margin: 0;
-    padding-left: 18px;
-    color: #333;
-    font-size: 12px;
-    line-height: 1.8;
+    padding: 0;
+
+    list-style: none;
   }
 
   .notes-list li {
-    padding-left: 2px;
+    position: relative;
+
+    padding-left: 36px;
+
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--color-heading, #250702);
   }
+
+  .notes-list li::before {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    top: 0.4em;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: var(--color-rose, #c27e8f);
+  }
+
+  /* CARD FOOTER */
 
   .notes-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    margin-top: 22px;
+    gap: 24px;
+
+    margin-top: auto;
+    padding-top: 45px;
   }
 
   .notes-footer h3 {
     margin: 0;
-    color: #292929;
-    font-size: 14px;
+
+    font-size: 30px;
     font-weight: 500;
+    line-height: 1.4;
+
+    color: var(--color-heading, #250702);
   }
+
+  /* BUTTONS */
 
   .consultation-button {
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 12px;
 
-    padding: 10px 16px;
-    border-radius: 30px;
+    min-height: 64px;
+    padding: 14px 28px;
 
-    background: #8f777b;
-    color: #fff;
+    border-radius: 50px;
 
-    font-size: 10px;
-    letter-spacing: 0.4px;
+    font-family: var(--font-body, "Manrope", sans-serif);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    text-align: center;
     text-decoration: none;
 
-    transition: background 0.2s;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
   }
 
-  .consultation-button:hover {
-    background: #70565d;
+  /* DESKTOP WHATSAPP */
+
+  .whatsapp-button {
+    width: 415px;
+    max-width: 100%;
+
+    margin-right: 65px;
+
+    border: 1px solid #948582;
+    background: #ffffff;
+    color: var(--color-heading, #250702);
+
+    box-shadow: 0 3px 6px rgb(0 0 0 / 12%);
   }
 
-  .consultation-button span {
-    font-size: 16px;
+  .whatsapp-button img {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
-  /* TABLET */
+  .whatsapp-button:hover {
+    background: #fff3f1;
+    border-color: #c27e8f;
+  }
 
-  @media (max-width: 900px) {
+  /* TABLET / MOBILE BUTTON */
+
+  .booking-button {
+    display: none;
+
+    background: var(--color-rose, #c27e8f);
+    color: #ffffff;
+  }
+
+  .booking-button:hover {
+    background: var(--color-rose-hover, #a96075);
+  }
+
+  .booking-button:active {
+    background: var(--color-rose-pressed, #87495e);
+  }
+
+  .booking-button svg {
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+  }
+
+  .consultation-button:focus-visible {
+    outline: 2px solid #87495e;
+    outline-offset: 4px;
+  }
+
+  /* =========================
+     TABLET
+     ========================= */
+
+  @media (max-width: 1100px) {
     .treatment-notes {
-      padding: 30px;
-    }
-  }
-
-  /* MOBILE */
-
-  @media (max-width: 600px) {
-    .treatment-notes {
-      padding: 25px 16px;
+      padding: 30px 32px 40px;
     }
 
-    .notes-inner h2 {
-      font-size: 21px;
+    .notes-inner {
+      max-width: 770px;
     }
+
+    /* HEADING */
+
+    .notes-heading {
+      margin-bottom: 26px;
+    }
+
+    .notes-eyebrow {
+      display: block;
+      margin-bottom: 5px;
+
+      font-family: var(--font-label, "Libre Franklin", sans-serif);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1.95px;
+
+      color: #a88645;
+    }
+
+    .notes-heading h2 {
+      font-family: var(--font-heading, "Prata", serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .heading-break {
+      display: block;
+    }
+
+    .gold-underline::after {
+      bottom: -9px;
+      height: 8px;
+      border-top-width: 1.5px;
+    }
+
+    /* CARD */
 
     .notes-card {
-      padding: 20px;
+      min-height: 0;
+      padding: 20px 10px;
+
+      border: 1px solid #e7ddda;
+      border-radius: 16px;
+
+      background: #ffffff;
     }
+
+    /* HIDE LOTUS ON TABLET */
+
+    .notes-lotus {
+      display: none;
+    }
+
+    /* INTRO */
+
+    .notes-intro {
+      max-width: 100%;
+
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+
+      border-bottom: 1px solid #f0e9e7;
+
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* LIST */
+
+    .notes-list {
+      gap: 14px;
+      padding-bottom: 18px;
+
+      border-bottom: 1px solid #f0e9e7;
+    }
+
+    .notes-list li {
+      max-width: 350px;
+      padding-left: 24px;
+
+      font-size: 13px;
+      line-height: 1.45;
+
+      color: var(--color-text, #65464a);
+    }
+
+    .notes-list li::before {
+      width: 13px;
+      height: 13px;
+      top: 0.3em;
+    }
+
+    /* FOOTER */
 
     .notes-footer {
-      align-items: flex-start;
       flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+
+      margin-top: 0;
+      padding-top: 14px;
     }
 
-    .consultation-button {
+    .notes-footer h3 {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .whatsapp-button {
+      display: none;
+    }
+
+    .booking-button {
+      display: flex;
+
       width: 100%;
-      box-sizing: border-box;
+      min-height: 46px;
+      padding: 10px 16px;
+
+      font-size: 14px;
+      letter-spacing: 1.4px;
+    }
+  }
+
+  /* =========================
+     MOBILE
+     ========================= */
+
+  @media (max-width: 700px) {
+    .treatment-notes {
+      padding: 20px 20px 30px;
+    }
+
+    .notes-inner {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .notes-heading {
+      margin-bottom: 28px;
+    }
+
+    .notes-eyebrow {
+      margin-bottom: 5px;
+
+      font-size: 12px;
+      letter-spacing: 1.8px;
+    }
+
+    .notes-heading h2 {
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .gold-underline::after {
+      bottom: -12px;
+    }
+
+    /* CARD */
+
+    .notes-card {
+      padding: 14px 8px 12px;
+      border-radius: 16px;
+    }
+
+    .notes-intro {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* LIST */
+
+    .notes-list {
+      gap: 14px;
+      padding-bottom: 16px;
+    }
+
+    .notes-list li {
+      max-width: 100%;
+      padding-left: 24px;
+
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .notes-list li::before {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* FOOTER */
+
+    .notes-footer {
+      gap: 14px;
+      padding-top: 14px;
+    }
+
+    .notes-footer h3 {
+      font-size: 14px;
+    }
+
+    .booking-button {
+      min-height: 46px;
+      padding: 10px 12px;
+
+      font-size: 13px;
+      letter-spacing: 1.3px;
+    }
+
+    .booking-button svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  /* =========================
+     SMALL MOBILE
+     ========================= */
+
+  @media (max-width: 360px) {
+    .treatment-notes {
+      padding-inline: 12px;
+    }
+
+    .notes-heading h2 {
+      font-size: 22px;
+    }
+
+    .notes-intro {
+      font-size: 13px;
+    }
+
+    .booking-button {
+      font-size: 11px;
+      letter-spacing: 0.8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .consultation-button {
+      transition: none;
     }
   }
 </style>
