@@ -41,8 +41,8 @@ const consultationUrl = bookingUrl;
 
 <style>
   /* =========================
-     DESKTOP
-     ========================= */
+       DESKTOP
+       ========================= */
 
   .booking-cta {
     position: relative;
@@ -196,8 +196,8 @@ const consultationUrl = bookingUrl;
   }
 
   /* =========================
-     TABLET
-     ========================= */
+       TABLET
+       ========================= */
 
   @media (max-width: 1100px) {
     .booking-cta {
@@ -253,8 +253,8 @@ const consultationUrl = bookingUrl;
   }
 
   /* =========================
-     MOBILE
-     ========================= */
+       MOBILE
+       ========================= */
 
   @media (max-width: 700px) {
     .booking-cta {
@@ -316,8 +316,8 @@ const consultationUrl = bookingUrl;
   }
 
   /* =========================
-     SMALL MOBILE
-     ========================= */
+       SMALL MOBILE
+       ========================= */
 
   @media (max-width: 360px) {
     .booking-cta {
@@ -340,6 +340,27 @@ const consultationUrl = bookingUrl;
   @media (prefers-reduced-motion: reduce) {
     .booking-button {
       transition: none;
+    }
+  }
+  @media (max-width: 1100px) {
+    .booking-cta {
+      background-image: url("/images/booking/background.svg");
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: cover;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .booking-cta {
+      background-position: center center;
+      background-size: cover;
+    }
+  }
+
+  @media (min-width: 1101px) {
+    .booking-primary {
+      box-shadow: 0 4px 6px rgb(0 0 0 / 12%);
     }
   }
 </style>
