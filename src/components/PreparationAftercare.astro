@@ -11,18 +11,31 @@ const preparationGroups = [
         title: "Kein Waxing oder Sugaring",
         description:
           "3–4 Wochen vor der Behandlung auf Waxing, Sugaring und Epilieren verzichten.",
+        desktopTitle: "Haare nicht mit der Wurzel entfernen",
+        desktopDescription: "Kein Waxing, Sugaring, Epilieren oder Zupfen.",
         icon: "waxing.svg",
+      },
+      {
+        title: "Rasieren ist erlaubt",
+        description: "Auch zwischen den Behandlungen.",
+        icon: "razor.svg",
+        desktopOnly: true,
       },
       {
         title: "Sonne vermeiden",
         description:
           "Direkte Sonneneinstrahlung und Solarium vor der Behandlung meiden.",
+        desktopTitle: "Keine intensive Sonne oder Solarium",
+        desktopDescription: "Frische Bräune bitte meiden.",
         icon: "sun.svg",
       },
       {
         title: "Haut sanft pflegen",
         description:
           "Die Haut regelmäßig mit Feuchtigkeit versorgen und Reizungen vermeiden.",
+        desktopTitle: "Saubere Haut",
+        desktopDescription:
+          "Keine Peelings, Cremes, Öle oder Deo auf der Zone.",
         icon: "skincare.svg",
       },
       {
@@ -67,17 +80,33 @@ const preparationGroups = [
   aria-labelledby="preparation-title"
 >
   <div class="preparation-inner">
+    <!-- SECTION HEADING -->
+
     <div class="preparation-heading">
       <p class="preparation-label">VORBEREITUNG &amp; NACHSORGE</p>
 
       <h2 id="preparation-title">
-        Für ein sicheres und optimales <span>Ergebnis</span>
+        <span class="desktop-title">Vorbereitung und Nachsorge</span>
+
+        <span class="responsive-title">
+          Für ein sicheres und optimales
+          <span class="gold-text">Ergebnis</span>
+        </span>
       </h2>
+
+      <p class="desktop-description">
+        Mit der richtigen Vorbereitung und Pflege verläuft Ihre Behandlung
+        möglichst sicher und angenehm.
+      </p>
     </div>
+
+    <!-- CARDS -->
 
     <div class="preparation-grid">
       {preparationGroups.map((group) => (
         <article class="preparation-card">
+          <!-- CARD HEADING -->
+
           <div class="card-heading">
             <div class="heading-icon">
               <img
@@ -93,20 +122,61 @@ const preparationGroups = [
             </div>
           </div>
 
+          <!-- RECOMMENDATIONS -->
+
           <ul class="recommendations">
             {group.recommendations.map((item) => (
-              <li class="recommendation">
+              <li
+                class:list={[
+                  "recommendation",
+                  { "desktop-only": item.desktopOnly },
+                ]}
+              >
                 <div class="recommendation-icon">
-                  <img
-                    src={`${iconPath}/${item.icon}`}
-                    alt=""
-                    aria-hidden="true"
-                  />
+                  {item.icon === "razor.svg" ? (
+                    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <rect
+                        x="7"
+                        y="5"
+                        width="18"
+                        height="7"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M10 8.5H22M16 12V17M13 17H19V27H13V17Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  ) : (
+                    <img
+                      src={`${iconPath}/${item.icon}`}
+                      alt=""
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
 
                 <div class="recommendation-text">
-                  <h4>{item.title}</h4>
-                  <p>{item.description}</p>
+                  <h4>
+                    <span class="desktop-copy">
+                      {item.desktopTitle ?? item.title}
+                    </span>
+
+                    <span class="responsive-copy">{item.title}</span>
+                  </h4>
+
+                  <p>
+                    <span class="desktop-copy">
+                      {item.desktopDescription ?? item.description}
+                    </span>
+
+                    <span class="responsive-copy">{item.description}</span>
+                  </p>
                 </div>
               </li>
             ))}
@@ -114,36 +184,77 @@ const preparationGroups = [
         </article>
       ))}
     </div>
+
+    <!-- DESKTOP INFORMATION -->
+
+    <div class="preparation-info">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <circle
+          cx="14"
+          cy="14"
+          r="11"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+
+        <path
+          d="M14 13V20"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+
+        <circle cx="14" cy="8.5" r="1" fill="currentColor" />
+      </svg>
+
+      <p>
+        <strong>Wichtig:</strong> Informieren Sie uns vorab über Medikamente,
+        eine Schwangerschaft, Hauterkrankungen oder Veränderungen Ihres
+        Gesundheitszustands. Vor dem ersten Termin erhalten Sie einen
+        Online-Anamnesebogen.
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
+  /* =========================
+       DESKTOP
+       ========================= */
+
   .preparation-section {
     width: 100%;
     padding: 60px 40px;
+
     background: var(--color-background, #fff9f5);
     font-family: var(--font-body, "Manrope", sans-serif);
     color: var(--color-heading, #250702);
   }
 
   .preparation-inner {
+    position: relative;
+    isolation: isolate;
+
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
   }
 
-  /* Section heading */
+  /* SECTION HEADING */
 
   .preparation-heading {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 30px;
+    gap: 6px;
+
+    margin-bottom: 36px;
   }
 
   .preparation-label {
+    display: none;
     margin: 0;
+
     font-family: var(--font-label, "Libre Franklin", sans-serif);
     font-size: 14px;
     font-weight: 400;
@@ -151,50 +262,74 @@ const preparationGroups = [
     letter-spacing: 2.1px;
 
     color: #b38b40;
+
     background: linear-gradient(115.235deg, #e8bb61 26.741%, #826936 117.04%);
+
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .preparation-heading h2 {
-    max-width: 700px;
     margin: 0;
-    font-family: var(--font-heading, "Prata", serif);
-    font-size: 40px;
+
+    font-family: var(--font-body, "Manrope", sans-serif);
+    font-size: 46px;
     font-weight: 400;
     line-height: 1.25;
+
     color: var(--color-heading, #250702);
-    text-wrap: pretty;
   }
 
-  .preparation-heading h2 span {
+  .desktop-title {
+    display: block;
+  }
+
+  .responsive-title {
+    display: none;
+  }
+
+  .desktop-description {
+    margin: 0;
+
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--color-heading, #250702);
+  }
+
+  .gold-text {
     font-family: var(--font-body, "Manrope", sans-serif);
     font-weight: 500;
     color: #e8bb61;
   }
 
-  /* Cards */
+  /* CARDS */
 
   .preparation-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
-    gap: 24px;
+    gap: 80px;
   }
 
   .preparation-card {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 30px;
+
     min-width: 0;
-    padding: 24px;
-    border: 1px solid #eed9d9;
+    min-height: 525px;
+    padding: 32px;
+
+    border: 1px solid #e7ddda;
     border-radius: 16px;
+
     background: #ffffff;
   }
 
-  /* Card heading */
+  /* CARD HEADING */
 
   .card-heading {
     display: flex;
@@ -203,64 +338,79 @@ const preparationGroups = [
   }
 
   .heading-icon {
-    display: flex;
+    display: none;
+
     align-items: center;
     justify-content: center;
+
     width: 56px;
     height: 56px;
     flex-shrink: 0;
+
     border: 1px solid #eed9d9;
     border-radius: 8px;
+
     background: #fcefed;
   }
 
   .heading-icon img {
     display: block;
+
     max-width: 32px;
     max-height: 32px;
+
     object-fit: contain;
   }
 
   .card-heading-text {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
+
     min-width: 0;
   }
 
   .card-heading-text h3 {
     margin: 0;
-    font-family: "Inter", "Manrope", sans-serif;
-    font-size: 22px;
+
+    font-family: var(--font-body, "Manrope", sans-serif);
+    font-size: 24px;
     font-weight: 400;
     line-height: 1.25;
-    color: var(--color-heading, #250702);
+
+    text-transform: uppercase;
+    color: #9c8954;
   }
 
   .card-heading-text p {
     margin: 0;
-    font-family: "Inter", "Manrope", sans-serif;
-    font-size: 14px;
+
+    font-family: var(--font-body, "Manrope", sans-serif);
+    font-size: 15px;
     font-weight: 400;
-    line-height: 1.3;
-    color: var(--color-text, #65464a);
+    line-height: 1.4;
+
+    color: var(--color-heading, #250702);
   }
 
-  /* Recommendations */
+  /* RECOMMENDATIONS */
 
   .recommendations {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
+
     margin: 0;
     padding: 0;
+
     list-style: none;
   }
 
   .recommendation {
     display: flex;
     align-items: flex-start;
-    gap: 15px;
+    gap: 26px;
+
     min-width: 0;
   }
 
@@ -268,74 +418,160 @@ const preparationGroups = [
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 48px;
     height: 48px;
     flex-shrink: 0;
-    border: 1px solid #eed9d9;
+
     border-radius: 50%;
+
     background: #fcefed;
+    color: var(--color-rose, #c27e8f);
   }
 
-  .recommendation-icon img {
+  .recommendation-icon img,
+  .recommendation-icon svg {
     display: block;
-    max-width: 29px;
-    max-height: 29px;
+
+    width: 30px;
+    height: 30px;
+
     object-fit: contain;
   }
 
   .recommendation-text {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
+
     flex: 1;
     min-width: 0;
   }
 
   .recommendation-text h4 {
     margin: 0;
-    font-size: 16px;
+
+    font-size: 17px;
     font-weight: 500;
     line-height: 1.4;
+
     color: var(--color-heading, #250702);
   }
 
   .recommendation-text p {
     margin: 0;
+
     font-size: 14px;
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.4;
+
     color: var(--color-text, #65464a);
+
     text-wrap: pretty;
   }
 
-  /* Tablet */
+  .desktop-copy {
+    display: inline;
+  }
+
+  .responsive-copy {
+    display: none;
+  }
+
+  /* IMPORTANT INFORMATION */
+
+  .preparation-info {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+
+    width: 100%;
+    min-height: 80px;
+
+    margin-top: 26px;
+    padding: 16px 32px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(100deg, #d6b477 0%, #e1c38a 100%);
+
+    color: #654b25;
+  }
+
+  .preparation-info svg {
+    display: block;
+
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .preparation-info p {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .preparation-info strong {
+    font-weight: 600;
+  }
+
+  /* =========================
+       TABLET
+       ========================= */
 
   @media (max-width: 1100px) {
     .preparation-section {
       padding: 40px 32px;
     }
 
+    /* SECTION HEADING */
+
     .preparation-heading {
       gap: 6px;
       margin-bottom: 20px;
     }
 
-    .preparation-heading h2 {
-      font-size: 32px;
-    }
-
     .preparation-label {
+      display: block;
+
       font-size: 13px;
       letter-spacing: 1.95px;
     }
 
+    .preparation-heading h2 {
+      max-width: 440px;
+
+      font-family: var(--font-heading, "Prata", serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .desktop-title,
+    .desktop-description {
+      display: none;
+    }
+
+    .responsive-title {
+      display: inline;
+    }
+
+    /* CARDS */
+
     .preparation-grid {
-      gap: 16px;
+      align-items: start;
+      gap: 40px;
     }
 
     .preparation-card {
+      min-height: 0;
       padding: 16px;
       gap: 18px;
+
+      border: 1px solid #eed9d9;
     }
 
     .card-heading,
@@ -344,6 +580,8 @@ const preparationGroups = [
     }
 
     .heading-icon {
+      display: flex;
+
       width: 44px;
       height: 44px;
     }
@@ -351,18 +589,38 @@ const preparationGroups = [
     .recommendation-icon {
       width: 40px;
       height: 40px;
+
+      border: 1px solid #eed9d9;
+    }
+
+    .recommendation-icon img,
+    .recommendation-icon svg {
+      width: 29px;
+      height: 29px;
+    }
+
+    .card-heading-text {
+      gap: 6px;
     }
 
     .card-heading-text h3 {
       font-size: 18px;
+
+      text-transform: none;
+      color: var(--color-heading, #250702);
     }
 
     .card-heading-text p {
       font-size: 12px;
+      color: var(--color-text, #65464a);
     }
 
     .recommendations {
       gap: 15px;
+    }
+
+    .recommendation-text {
+      gap: 4px;
     }
 
     .recommendation-text h4 {
@@ -371,10 +629,23 @@ const preparationGroups = [
 
     .recommendation-text p {
       font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .desktop-copy,
+    .desktop-only,
+    .preparation-info {
+      display: none;
+    }
+
+    .responsive-copy {
+      display: inline;
     }
   }
 
-  /* Mobile */
+  /* =========================
+       MOBILE
+       ========================= */
 
   @media (max-width: 700px) {
     .preparation-section {
@@ -394,9 +665,12 @@ const preparationGroups = [
 
     .preparation-heading h2 {
       max-width: 284px;
+
       font-size: 24px;
       line-height: 28px;
     }
+
+    /* CARDS */
 
     .preparation-grid {
       grid-template-columns: minmax(0, 1fr);
@@ -406,6 +680,7 @@ const preparationGroups = [
     .preparation-card {
       padding: 10px 8px;
       gap: 15px;
+
       border-radius: 16px;
     }
 
@@ -441,6 +716,8 @@ const preparationGroups = [
       font-weight: 300;
     }
 
+    /* RECOMMENDATIONS */
+
     .recommendations {
       gap: 10px;
     }
@@ -470,7 +747,9 @@ const preparationGroups = [
     }
   }
 
-  /* Small mobile */
+  /* =========================
+       SMALL MOBILE
+       ========================= */
 
   @media (max-width: 360px) {
     .preparation-section {
@@ -484,6 +763,23 @@ const preparationGroups = [
 
     .preparation-label {
       font-size: 10px;
+    }
+  }
+  @media (min-width: 1101px) {
+    .recommendation {
+      gap: 30px;
+    }
+
+    .recommendations {
+      gap: 28px;
+    }
+
+    .recommendation-text {
+      max-width: 340px;
+    }
+
+    .preparation-card {
+      padding: 32px;
     }
   }
 </style>
