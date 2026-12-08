@@ -1,0 +1,257 @@
+<section class="aktionen-block-eins">
+  <div class="aktionen-inhalt">
+    <div class="aktionen-angebot">
+      <span class="aktionen-mobile-badge">Willkommensangebot</span>
+      <h2>Kennenlern Angebot</h2>
+
+      <div class="aktionen-rabatt">
+        <span class="aktionen-prozent">-30%</span>
+        <p>Auf deine allererste Behandlung</p>
+      </div>
+    </div>
+
+    <div class="aktionen-vorteil">
+      <div class="aktionen-beschreibung">
+        <p>
+          Schon nach der ersten Laserbehandlung kannst du den Unterschied
+          spüren! Weniger Haare, weniger Rasieren und ein wunderbar glattes
+          Gefühl
+        </p>
+      </div>
+    </div>
+    <a
+      class="aktionen-cta"
+      href="https://example.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      JETZT VORTEIL SICHERN
+    </a>
+  </div>
+</section>
+
+<style>
+  .aktionen-block-eins {
+    position: relative;
+    width: min(1200px, calc(100% - 40px));
+    height: 296px;
+    margin: 47px auto 0;
+    border-radius: 16px;
+    background-image: url("/images/aktionen_block_eins/promo-backdrop.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .aktionen-inhalt {
+    position: absolute;
+    left: 71px;
+    top: 52px;
+    width: 820px;
+    height: 192px;
+    display: grid;
+    grid-template-columns: 306px 480px;
+    grid-template-rows: 108px 43px;
+    column-gap: 34px;
+    row-gap: 41px;
+  }
+
+  .aktionen-angebot {
+    width: 306px;
+    height: 192px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    grid-row: 1 / span 2;
+  }
+
+  .aktionen-angebot h2 {
+    width: 306px;
+    height: 27px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 27px;
+    color: #87495e;
+  }
+
+  .aktionen-rabatt {
+    width: 306px;
+    height: 157px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .aktionen-prozent {
+    width: 306px;
+    height: 130px;
+    font-family: var(--font-heading);
+    font-size: 96px;
+    font-weight: 400;
+    line-height: 130px;
+    color: rgba(39, 19, 27, 0.2);
+  }
+
+  .aktionen-rabatt p {
+    width: 306px;
+    height: 27px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 27px;
+    color: #65464a;
+  }
+
+  .aktionen-vorteil {
+    width: 480px;
+    height: 108px; 
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .aktionen-beschreibung {
+    width: 480px;
+    height: 108px;
+  }
+
+  .aktionen-beschreibung p {
+    width: 480px;
+    height: 108px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 27px;
+    color: #65464a;
+  }
+
+  .aktionen-cta {
+    width: 325px;
+    height: 43px;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    background: #ffffff;
+    box-shadow:
+      0 6px 10px 4px rgba(0, 0, 0, 0.15),
+      0 2px 3px rgba(0, 0, 0, 0.3);
+    border-radius: 333px;
+    color: #87495e;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .aktionen-mobile-badge {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .aktionen-block-eins {
+      height: 199px;
+      margin: 47px auto 0;
+      box-sizing: border-box;
+      background-image: url("/images/aktionen_block_eins/promo-backdrop_mobile.svg");
+      background-size: cover;
+      background-position: center;
+    }
+    .aktionen-inhalt {
+      position: static;
+      width: 100%;
+      height: 100%;
+      padding: 8px 116px 24px 11px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .aktionen-angebot {
+      width: 227px;
+      height: 134px;
+      gap: 4px;
+    }
+
+    .aktionen-angebot h2 {
+      display: none;
+    }
+
+    .aktionen-mobile-badge {
+      display: flex;
+      width: 137px;
+      height: 21px;
+      padding: 5px 10px;
+      box-sizing: border-box;
+      align-items: center;
+      justify-content: center;
+      border-radius: 333px;
+      background: linear-gradient(268.84deg, #f4d0d0 0.14%, #ffffff 99.86%);
+      color: #b96880;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 14px;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .aktionen-rabatt {
+      width: 170px;
+      height: 109px;
+      gap: 4px;
+    }
+    .aktionen-prozent {
+      width: 170px;
+      height: 65px;
+      font-size: 48px;
+      line-height: 65px;
+      color: #87495e;
+      text-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.15),
+        0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .aktionen-rabatt p {
+      width: 170px;
+      height: 44px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22px;
+    }
+
+    .aktionen-vorteil {
+      display: none;
+    }
+
+    .aktionen-cta {
+      width: 227px;
+      height: 33px;
+      padding: 10px;
+      gap: 15px;
+      background: #c27e8f;
+      box-shadow: none;
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: 0.05em;
+    }
+  }
+</style>
