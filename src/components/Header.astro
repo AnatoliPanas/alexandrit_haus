@@ -11,14 +11,6 @@
         Aktionen
       </a>
 
-      <a class="nav-about" href="#about">
-        Über uns
-      </a>
-
-      <a class="nav-why" href="#why">
-        Warum wir
-      </a>
-
       <div class="treatment-dropdown">
         <button
           class="nav-treatment"
@@ -48,6 +40,14 @@
           <a href="#manikuere-fusspflege">Maniküre/Fußpflege</a>
         </div>
       </div>
+
+      <a class="nav-about" href="#about">
+        Über uns
+      </a>
+
+      <a class="nav-why" href="#why">
+        Warum wir
+      </a>
 
       <button
         class="nav-process"
@@ -146,6 +146,11 @@
 
   <!-- Sidebar navigation -->
   <nav class="sidebar-navigation" aria-label="Mobile Navigation">
+    <a href="#aktionen" class="sidebar-link">
+      <span>Aktionen</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
     <button
       class="sidebar-link sidebar-treatment-toggle"
       id="sidebar-treatment-toggle"
@@ -610,9 +615,6 @@
   @media (max-width: 1199px) {
     .site-header {
       height: 63.47px;
-      background: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-      border-radius: 0 0 16px 16px;
       margin-bottom: -63.47px;
     }
 
@@ -621,7 +623,6 @@
       top: 6px;
       width: calc(100% - 40px);
       height: 51px;
-      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -800,6 +801,9 @@
     }
 
     .sidebar-arrow {
+      color: var(--color-rose);
+      font-size: 25px;
+      line-height: 1;
       transition: transform 0.2s ease;
     }
 
@@ -839,12 +843,6 @@
       font-size: 16px;
       font-weight: 500;
       text-decoration: none;
-    }
-
-    .sidebar-arrow {
-      color: var(--color-rose);
-      font-size: 25px;
-      line-height: 1;
     }
 
     .sidebar-divider {
