@@ -1,0 +1,240 @@
+<section class="uber-uns" id="about">
+  <div class="uber-uns-decoration" aria-hidden="true"></div>
+  <div class="uber-uns-header">
+    <span class="uber-uns-label">Über uns</span>
+
+    <h2>Ihr Beauty-Studio in Lindau</h2>
+  </div>
+
+  <div class="uber-uns-content">
+    <div class="uber-uns-intro">
+      <p>
+        Bei AlexandritHaus dreht sich alles um gepflegte Haut und Ihr
+        Wohlbefinden. Unser Schwerpunkt ist die Laserhaarentfernung mit dem
+        Alexandrit-Laser DEKA Motus AX und seiner Moveo-Technologie. Ergänzend
+        bieten wir Elektroepilation und Kosmetikbehandlungen an – persönlich,
+        sorgfältig und in ruhiger Atmosphäre.
+      </p>
+    </div>
+
+    <div class="uber-uns-image">
+      <img
+        src="/images/uber_uns/studio_image.svg"
+        alt="AlexandritHaus Beauty-Studio in Lindau"
+      />
+    </div>
+  </div>
+
+  <div class="uber-uns-mission">
+    <h3>Unsere Mission</h3>
+
+    <p>
+      Wir möchten Ihnen mehr bieten als nur eine Behandlung: eine kleine Auszeit
+      vom Alltag. Mit fachlicher Kompetenz, viel Liebe zum Detail und einer
+      entspannten Atmosphäre sorgen wir dafür, dass Sie sich bei uns rundum
+      wohlfühlen.
+    </p>
+  </div>
+</section>
+
+<style>
+  .uber-uns {
+    position: relative;
+    width: min(1200px, calc(100% - 40px));
+    margin: 48px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 41px;
+  }
+
+  .uber-uns-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .uber-uns-label {
+    width: 100%;
+    height: 50px;
+    font-family: var(--font-label);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 39px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: linear-gradient(91.43deg, #e8bb61 -26.74%, #826936 117.04%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .uber-uns-header h2 {
+    width: 100%;
+    height: 87px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 87px;
+    color: #250702;
+  }
+
+  .uber-uns-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 42px;
+  }
+
+  .uber-uns-intro {
+    width: 427px;
+    flex: 0 0 427px;
+  }
+
+  .uber-uns-intro p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 33px;
+    color: #250702;
+  }
+
+  .uber-uns-image {
+    width: 731px;
+    height: 406px;
+    flex: 0 0 731px;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .uber-uns-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .uber-uns-mission {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .uber-uns-mission h3 {
+    width: 100%;
+    height: 50px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 43px;
+    color: #3e2430;
+  }
+
+  .uber-uns-mission p {
+    width: 892px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 33px;
+    color: #250702;
+  }
+
+  .uber-uns-decoration {
+    position: absolute;
+    top: 238px;
+    left: 50%;
+    width: 1199px;
+    height: 639px;
+    transform: translateX(-50%);
+    background-image: url("/images/uber_uns/vector_7.svg");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    filter: blur(1.8px);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .uber-uns > :not(.uber-uns-decoration) {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 1199px) {
+    .uber-uns {
+      gap: 15px;
+    }
+
+    .uber-uns-label {
+      height: 15px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 15px;
+      letter-spacing: 0.15em;
+    }
+
+    .uber-uns-header h2 {
+      width: 197px;
+      height: 56px;
+      font-size: 24px;
+      line-height: 28px;
+    }
+
+    .uber-uns-content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .uber-uns-image {
+      width: 100%;
+      height: 173px;
+      flex: none;
+      order: 0;
+    }
+
+    .uber-uns-intro {
+      width: 100%;
+      flex: none;
+      order: 1;
+    }
+
+    .uber-uns-intro p {
+      font-size: 16px;
+      line-height: 20px;
+      color: #65464a;
+    }
+
+    .uber-uns-mission {
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .uber-uns-mission h3 {
+      height: 43px;
+      font-size: 24px;
+      line-height: 28px;
+      text-align: left;
+    }
+
+    .uber-uns-mission p {
+      width: 100%;
+      font-size: 16px;
+      line-height: 20px;
+      text-align: left;
+      color: #65464a;
+    }
+
+    .uber-uns-decoration {
+      display: none;
+    }
+  }
+</style>
