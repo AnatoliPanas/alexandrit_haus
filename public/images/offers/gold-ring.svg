@@ -1,0 +1,25 @@
+<svg width="105" height="110" viewBox="0 0 105 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="0" y="0" width="105" height="110" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:105px;height:110px">
+<div style="position:absolute;left:0;top:0;margin:0;width:109.1826px;height:109.1826px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, -2.5139, 0.3389) translate(50%, 50%) translateZ(11.7821px) rotateX(54.5deg) rotateY(26.5deg) translate(-50%, -50%)">
+<svg xmlns="http://www.w3.org/2000/svg" width="109.183" height="109.183" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+<g filter="url(#filter0_f_939_1394)">
+<circle cx="54.5913" cy="54.5913" r="51.5913" stroke-width="6" stroke="url(#paint0_linear_939_1394)"/>
+</g>
+</svg>
+</div>
+</div>
+</foreignObject>
+<defs>
+<filter id="filter0_f_939_1394" x="-3.6" y="-3.6" width="116.383" height="116.383" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.8" result="effect1_foregroundBlur_939_1394"/>
+</filter>
+<linearGradient id="paint0_linear_939_1394" x1="109.183" y1="13.2269" x2="-5.92092e-06" y2="95.9557" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFDEC1"/>
+<stop offset="0.519231" stop-color="#F5D395"/>
+<stop offset="1" stop-color="#9D8150"/>
+</linearGradient>
+</defs>
+</svg>

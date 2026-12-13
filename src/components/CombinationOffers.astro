@@ -7,23 +7,23 @@ const offers = [
     title: "Bikini & Achseln",
     description: "Zwei Zonen in einem Paket",
     price: "ab €89",
-    image: "/images/offers/bikini-achseln.png",
+    image: "/images/offers/bikini-achseln.webp",
     popular: true,
   },
   {
     id: 2,
-    title: "Bikini & Achseln",
-    description: "Zwei Zonen in einem Paket",
-    price: "ab €89",
-    image: "/images/offers/bikini-achseln.png",
+    title: "Gesicht (3 Zonen)",
+    description: "",
+    price: "ab €70",
+    image: "/images/offers/gesicht.webp",
     popular: false,
   },
   {
     id: 3,
-    title: "Bikini & Achseln",
-    description: "Zwei Zonen in einem Paket",
-    price: "ab €89",
-    image: "/images/offers/bikini-achseln.png",
+    title: "Intim komplett + Achseln + Unterschenkel",
+    description: "",
+    price: "ab €190",
+    image: "/images/offers/intim-komplett.webp",
     popular: false,
   },
 ];
@@ -41,8 +41,6 @@ const offers = [
         <span>Behandlungspakete</span>
       </h2>
 
-      <div class="offers-divider"></div>
-
       <p>
         Kombiniere mehrere Behandlungszonen in einem Paket und profitiere von
         attraktiven Paketpreisen.
@@ -55,7 +53,21 @@ const offers = [
         class="offers-button"
       >
         JETZT TERMIN BUCHEN
-        <span aria-hidden="true">→</span>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M9 5L16 12L9 19"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </a>
     </div>
 
@@ -80,7 +92,7 @@ const offers = [
 
               <div class="offer-description">
                 <h3>{offer.title}</h3>
-                <p>{offer.description}</p>
+                {offer.description && <p>{offer.description}</p>}
               </div>
 
               <div class="offer-bottom">
@@ -127,7 +139,21 @@ const offers = [
       class="offers-all"
     >
       ALLE PAKETE ANSEHEN
-      <span aria-hidden="true">→</span>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M9 5L16 12L9 19"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
     </a>
   </div>
 </section>
@@ -145,7 +171,9 @@ const offers = [
     function scrollOffers(direction: number) {
       if (!list) return;
 
-      const card = list.querySelector<HTMLElement>(".offer-card");
+      const card = Array.from(
+        list.querySelectorAll<HTMLElement>(".offer-card"),
+      ).find((item) => item.offsetWidth > 0);
 
       if (!card) return;
 
@@ -158,7 +186,7 @@ const offers = [
 
       list.scrollBy({
         left: direction * distance,
-        behavior: reducedMotion ? "instant" : "smooth",
+        behavior: reducedMotion ? "auto" : "smooth",
       });
     }
 
@@ -187,14 +215,14 @@ const offers = [
 
 <style>
   /* =========================
-     DESKTOP
-     ========================= */
+         DESKTOP
+         ========================= */
 
   .combination-offers {
     width: 100%;
     padding: 60px 40px;
 
-    background: var(--color-card);
+    background: var(--color-white);
     border-block: 1px solid #eed9d9;
   }
 
@@ -249,16 +277,9 @@ const offers = [
     color: transparent;
   }
 
-  .offers-divider {
-    width: 100%;
-    height: 1px;
-    margin: 20px 0;
-
-    background: var(--color-gold);
-  }
-
   .offers-intro p {
     max-width: 420px;
+    margin-top: 20px;
     margin-bottom: 24px;
 
     font-family: var(--font-body);
@@ -306,10 +327,14 @@ const offers = [
     background: var(--color-rose-pressed);
   }
 
-  .offers-button span,
-  .offers-all span {
-    font-size: 25px;
-    line-height: 1;
+  .offers-button svg,
+  .offers-all svg {
+    flex-shrink: 0;
+  }
+
+  .offers-button {
+    width: 100%;
+    max-width: 380px;
   }
 
   /* CAROUSEL */
@@ -521,9 +546,9 @@ const offers = [
   }
 
   /* =========================
-     TABLET
-     Figma: 834px
-     ========================= */
+         TABLET
+         Figma: 834px
+         ========================= */
 
   @media (min-width: 701px) and (max-width: 1100px) {
     .combination-offers {
@@ -560,12 +585,13 @@ const offers = [
 
     .offers-button {
       width: 100%;
-      max-width: 344px;
-      height: 46px;
+      max-width: 280px;
+      height: 38px;
+      min-height: 38px;
       padding: 10px;
 
-      font-size: 16px;
-      letter-spacing: 1.6px;
+      font-size: 13px;
+      letter-spacing: 1px;
     }
 
     .offers-list {
@@ -597,10 +623,6 @@ const offers = [
       left: 7px;
     }
 
-    .badge-hidden {
-      visibility: visible;
-    }
-
     .offer-info {
       gap: 3px;
     }
@@ -627,15 +649,30 @@ const offers = [
       font-size: 14px;
     }
 
+    .offers-content {
+      display: flex;
+      flex-direction: column;
+    }
+
     .offers-navigation {
-      display: none;
+      display: flex;
+      order: -1;
+      gap: 6px;
+      margin-top: 0;
+      margin-bottom: 5px;
+    }
+
+    .offers-navigation button {
+      width: 26px;
+      height: 26px;
+      font-size: 15px;
     }
   }
 
   /* =========================
-     MOBILE
-     Figma: 402px
-     ========================= */
+         MOBILE
+         Figma: 402px
+         ========================= */
 
   @media (max-width: 700px) {
     .combination-offers {
@@ -703,7 +740,7 @@ const offers = [
     }
 
     .offer-popular {
-      background: linear-gradient(265.68deg, #f4d0d0 0.14%, #ffffff 99.86%);
+      background: linear-gradient(265.68deg, #f8e9e9 0.14%, #ffffff 99.86%);
     }
 
     .offer-image {
@@ -778,6 +815,7 @@ const offers = [
       height: 37px;
       min-height: 37px;
       margin-top: 8px;
+      gap: 16px;
       padding: 5px 10px;
 
       font-size: 15px;
@@ -804,6 +842,82 @@ const offers = [
     .offers-all {
       font-size: 13px;
       letter-spacing: 1px;
+    }
+  }
+
+  .combination-offers {
+    position: relative;
+    isolation: isolate;
+  }
+  .offers-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .offer-card:not(.offer-popular) {
+    background: var(--color-white);
+  }
+  @media (min-width: 701px) {
+    .combination-offers::before {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 8px;
+      width: 70px;
+      height: 73px;
+      background: url("/images/offers/gold-ring.svg") center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .offers-inner {
+      grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr);
+      gap: 20px;
+    }
+    .offers-intro h2 {
+      font-size: clamp(24px, 3.8vw, 32px);
+      line-height: 1.15;
+    }
+    .offers-intro p {
+      margin-top: 14px;
+      margin-bottom: 32px;
+    }
+    .offers-list {
+      gap: 18px;
+    }
+    .offer-card {
+      flex: 0 0 calc((100% - 18px) / 2);
+      min-width: 0;
+      height: auto;
+      min-height: 190px;
+      padding: 10px;
+      gap: 8px;
+      background: var(--color-card);
+      box-shadow: none;
+    }
+    .offer-image {
+      height: auto;
+      aspect-ratio: 331 / 164;
+    }
+    .offer-badge {
+      display: none;
+    }
+    .offer-description h3 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+    .offer-booking {
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      padding-inline: 5px;
+    }
+    .offer-price {
+      font-size: 14px;
+    }
+    .offers-navigation button:not(:disabled) {
+      background: var(--color-rose);
+      color: white;
+      border-color: var(--color-rose);
     }
   }
 </style>

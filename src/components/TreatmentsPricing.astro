@@ -1,18 +1,21 @@
 ---
+import BookingModal from "./BookingModal.astro";
 const bookingUrl = "https://alexandrithaus.sviigo.site";
 const iconPath = "/images/treatments";
-
-const groupIcons: Record<string, string> = {
-  Gesicht: "face.png",
-  Körper: "body.png",
-  Intimbereich: "intimate.png",
-  Beine: "legs.png",
-  Spezialzonen: "special.png",
-  Gesichtsbehandlungen: "face.png",
-  Maniküre: "special.png",
+type Treatment = {
+  zone: string;
+  duration: string;
+  price: string;
+  demo?: boolean;
+  introductoryPrice?: string;
+  bookingLink?: string;
+  packageOffer?: { name: string; description: string; price: string; discount?: string; url: string };
+  seriesOffer?: { title: string; price: string; description: string; url: string };
 };
-
-const categories = [
+type Group = { name: string; treatments: Treatment[] };
+type Category = { id: string; title: string; groups: Group[] };
+// Women’s prices and durations transcribed from desktop Figma; confirm before launch.
+const categories: Category[] = [
   {
     id: "laser",
     title: "Laser-Haarentfernung",
@@ -20,51 +23,338 @@ const categories = [
       {
         name: "Gesicht",
         treatments: [
-          { zone: "Oberlippe", duration: "5 Min.", price: "35 €" },
-          { zone: "Kinn", duration: "10 Min.", price: "35 €" },
-          { zone: "Gesicht komplett", duration: "20 Min.", price: "89 €" },
+          { zone: "Oberlippe / Wangen / Koteletten / Stirn", duration: "5 Min.", price: "40 €", introductoryPrice: "28 €" },
+          { zone: "Kinn / Hals", duration: "5 Min.", price: "45 €", introductoryPrice: "32 €" },
         ],
       },
       {
         name: "Körper",
         treatments: [
-          { zone: "Achseln", duration: "10 Min.", price: "50 €" },
-          { zone: "Arme komplett", duration: "25 Min.", price: "100 €" },
-          { zone: "Beine komplett", duration: "35 Min.", price: "150 €" },
+          { zone: "Unterarme / Oberarme (inkl. Ellenbogen) / Bauch", duration: "5 Min.", price: "80 €", introductoryPrice: "56 €" },
+          { zone: "Arme komplett (inkl. Finger)", duration: "5 Min.", price: "135 €", introductoryPrice: "94 €" },
         ],
       },
       {
         name: "Intimbereich",
         treatments: [
-          { zone: "Bikinizone", duration: "15 Min.", price: "65 €" },
-          { zone: "Intim komplett", duration: "25 Min.", price: "95 €" },
+          { zone: "Achseln / Klassische Bikinizone", duration: "5 Min.", price: "60 €", introductoryPrice: "42 €" },
+          { zone: "Bikini komplett (inkl. Pofalte und der Mittellinie)", duration: "5 Min.", price: "135 €", introductoryPrice: "94 €" },
         ],
       },
       {
         name: "Beine",
         treatments: [
-          { zone: "Unterschenkel", duration: "20 Min.", price: "90 €" },
-          { zone: "Oberschenkel", duration: "20 Min.", price: "95 €" },
+          { zone: "Unterschenkel (inkl. Knie) / Rücken", duration: "5 Min.", price: "100 €", introductoryPrice: "70 €" },
+          { zone: "Beine komplett (inkl. Zehen)", duration: "5 Min.", price: "180 €", introductoryPrice: "126 €" },
         ],
       },
       {
-        name: "Spezialzonen",
+        name: "Paketangebote",
         treatments: [
-          { zone: "Finger", duration: "5 Min.", price: "25 €" },
-          { zone: "Zehen", duration: "5 Min.", price: "25 €" },
+          {
+            zone: "Bikini & Achseln",
+            duration: "Auf Anfrage",
+            price: "ab 89 €",
+            demo: true,
+          },
+          {
+            zone: "Gesicht (3 Zonen)",
+            duration: "Auf Anfrage",
+            price: "ab 70 €",
+            demo: true,
+          },
+          {
+            zone: "Intim komplett + Achseln + Unterschenkel",
+            duration: "Auf Anfrage",
+            price: "ab 190 €",
+            demo: true,
+          },
+        ],
+      },
+      {
+        name: "Männerbehandlungen",
+        treatments: [
+          {
+            zone: "GESICHT 3 Gesichtsbereiche (Oberlippe, Kinn, Wangen)",
+            duration: "30 Min.",
+            price: "140 €",
+          },
+          {
+            zone: "BART + HALSKONTUR + ACHSELN",
+            duration: "45 Min.",
+            price: "170 €",
+          },
+          {
+            zone: "Rücken komplett + Achseln",
+            duration: "60 Min.",
+            price: "180 €",
+          },
+          {
+            zone: "SET 2 Achseln + Brust + Bauch",
+            duration: "50 Min.",
+            price: "220 €",
+          },
+          {
+            zone: "SET 3 Achseln + Brust + Bauch + Rücken komplett",
+            duration: "90 Min.",
+            price: "370 €",
+          },
+          {
+            zone: "SET 1+ Intim komplett + Achseln",
+            duration: "45 Min.",
+            price: "200 €",
+          },
+          {
+            zone: "SET 2+ Intim komplett + Achseln + Brust + Bauch",
+            duration: "80 Min.",
+            price: "390 €",
+          },
+          {
+            zone: "SET 3+ Intim komplett + Achseln + Brust + Bauch + Rücken komplett",
+            duration: "120 Min.",
+            price: "500 €",
+          },
+          {
+            zone: "GANZKÖRPER",
+            duration: "210 Min.",
+            price: "700 €",
+          },
+          {
+            zone: "Stirn",
+            duration: "15 Min.",
+            price: "60 €",
+          },
+          {
+            zone: "Oberlippe",
+            duration: "15 Min.",
+            price: "60 €",
+          },
+          {
+            zone: "Koteletten",
+            duration: "15 Min.",
+            price: "60 €",
+          },
+          {
+            zone: "Wangen",
+            duration: "15 Min.",
+            price: "60 €",
+          },
+          {
+            zone: "Kinn",
+            duration: "15 Min.",
+            price: "70 €",
+          },
+          {
+            zone: "Hals",
+            duration: "15 Min.",
+            price: "70 €",
+          },
+          {
+            zone: "Achseln",
+            duration: "15 Min.",
+            price: "70 €",
+          },
+          {
+            zone: "Brust",
+            duration: "15 Min.",
+            price: "70 €",
+          },
+          {
+            zone: "Oberarme",
+            duration: "30 Min.",
+            price: "80 €",
+          },
+          {
+            zone: "Unterarme",
+            duration: "30 Min.",
+            price: "80 €",
+          },
+          {
+            zone: "Arme komplett inkl. Finger",
+            duration: "45 Min.",
+            price: "135 €",
+          },
+          {
+            zone: "Bauch",
+            duration: "30 Min.",
+            price: "80 €",
+          },
+          {
+            zone: "Rücken oben",
+            duration: "30 Min.",
+            price: "80 €",
+          },
+          {
+            zone: "Rücken unten",
+            duration: "30 Min.",
+            price: "80 €",
+          },
+          {
+            zone: "Rücken komplett",
+            duration: "45 Min.",
+            price: "140 €",
+          },
+          {
+            zone: "Bikinizone klassisch",
+            duration: "20 Min.",
+            price: "70 €",
+          },
+          {
+            zone: "Intim komplett",
+            duration: "30 Min.",
+            price: "200 €",
+          },
+          {
+            zone: "Oberschenkel (inkl. Knie)",
+            duration: "45 Min.",
+            price: "110 €",
+          },
+          {
+            zone: "Waden (inkl. Knie)",
+            duration: "30 Min.",
+            price: "110 €",
+          },
+          {
+            zone: "Beine komplett",
+            duration: "60 Min.",
+            price: "200 €",
+          },
         ],
       },
     ],
   },
   {
     id: "manicure",
-    title: "Maniküre",
+    title: "Maniküre/Fußpflege",
     groups: [
       {
         name: "Maniküre",
         treatments: [
-          { zone: "Klassische Maniküre", duration: "45 Min.", price: "39 €" },
-          { zone: "Maniküre mit Lack", duration: "60 Min.", price: "49 €" },
+          {
+            zone: "Klassische Maniküre",
+            duration: "60 Min.",
+            price: "40 €",
+          },
+          {
+            zone: "Kombinierte Maniküre",
+            duration: "60 Min.",
+            price: "40 €",
+          },
+          {
+            zone: "Maniküre mit normalem Nagellack",
+            duration: "60 Min.",
+            price: "45 €",
+          },
+          {
+            zone: "Maniküre mit Gel-Lack",
+            duration: "90 Min.",
+            price: "60 €",
+          },
+          {
+            zone: "Maniküre mit Gel-Verstärkung und Gel-Lack",
+            duration: "90 Min.",
+            price: "60 €",
+          },
+          {
+            zone: "Nagelverlängerung (Neuset)",
+            duration: "120 Min.",
+            price: "70 €",
+          },
+        ],
+      },
+      {
+        name: "Fußpflege",
+        treatments: [
+          {
+            zone: "Klassische Fußpflege",
+            duration: "60 Min.",
+            price: "50 €",
+          },
+          {
+            zone: "Kombinierte Fußpflege",
+            duration: "60 Min.",
+            price: "50 €",
+          },
+          {
+            zone: "Fußpflege mit normalem Nagellack",
+            duration: "60 Min.",
+            price: "55 €",
+          },
+          {
+            zone: "Fußpflege mit Gel-Lack",
+            duration: "60 Min.",
+            price: "60 €",
+          },
+        ],
+      },
+      {
+        name: "Maniküre & Fußpflege für Herren",
+        treatments: [
+          {
+            zone: "Herrenmaniküre",
+            duration: "60 Min.",
+            price: "50 €",
+          },
+          {
+            zone: "Herrenfußpflege",
+            duration: "60 Min.",
+            price: "65 €",
+          },
+        ],
+      },
+      {
+        name: "Zusatzleistungen",
+        treatments: [
+          {
+            zone: "Nageldesign (pro Nagel)",
+            duration: "15 Min.",
+            price: "1,50–5,00 €",
+          },
+          {
+            zone: "French / Ombré",
+            duration: "15 Min.",
+            price: "10 €",
+          },
+          {
+            zone: "Entfernung von Gel-Lack ohne Neubehandlung",
+            duration: "20 Min.",
+            price: "10 €",
+          },
+          {
+            zone: "Entfernung von Fremdmaterial (Fremdarbeit)",
+            duration: "15 Min.",
+            price: "10 €",
+          },
+          {
+            zone: "Paraffinbehandlung für Füße",
+            duration: "20 Min.",
+            price: "15 €",
+          },
+          {
+            zone: "Paraffinbehandlung für Hände",
+            duration: "20 Min.",
+            price: "15 €",
+          },
+          {
+            zone: "Entspannende Handmassage",
+            duration: "15 Min.",
+            price: "20 €",
+          },
+          {
+            zone: "Entspannende Fußmassage",
+            duration: "15 Min.",
+            price: "20 €",
+          },
+          {
+            zone: "Pflegemaske + Peeling mit LED-Therapie für Füße",
+            duration: "30 Min.",
+            price: "25 €",
+          },
+          {
+            zone: "Pflegemaske + Peeling mit LED-Therapie für Hände",
+            duration: "30 Min.",
+            price: "25 €",
+          },
         ],
       },
     ],
@@ -74,10 +364,43 @@ const categories = [
     title: "Kosmetologie",
     groups: [
       {
+        name: "Microneedling",
+        treatments: [
+          {
+            zone: "Microneedling Gesicht",
+            duration: "60 Min.",
+            price: "150 €",
+          },
+          {
+            zone: "Microneedling – Gesicht, Hals, Dekolleté",
+            duration: "90 Min.",
+            price: "200 €",
+          },
+          {
+            zone: "Microneedling Kopfhaut",
+            duration: "60 Min.",
+            price: "120 €",
+          },
+        ],
+      },
+      {
         name: "Gesichtsbehandlungen",
         treatments: [
-          { zone: "Gesichtsreinigung", duration: "60 Min.", price: "79 €" },
-          { zone: "Peeling", duration: "45 Min.", price: "69 €" },
+          {
+            zone: "Carboxitherapie",
+            duration: "60 Min.",
+            price: "100 €",
+          },
+          {
+            zone: "Gesichtsbehandlung – Bernstein Glow",
+            duration: "60 Min.",
+            price: "100 €",
+          },
+          {
+            zone: "Tiefenreinigung",
+            duration: "60 Min.",
+            price: "80 €",
+          },
         ],
       },
     ],
@@ -89,25 +412,59 @@ const categories = [
       {
         name: "Gesicht",
         treatments: [
-          { zone: "Oberlippe", duration: "15 Min.", price: "35 €" },
-          { zone: "Kinn", duration: "30 Min.", price: "60 €" },
-        ],
-      },
-      {
-        name: "Körper",
-        treatments: [
-          { zone: "Kleine Zone", duration: "30 Min.", price: "60 €" },
+          {
+            zone: "Beratung Elektroepilation",
+            duration: "60 Min.",
+            price: "Kostenlos",
+          },
+          {
+            zone: "Elektroepilation – Dauerhafte Haarentfernung – Gesicht",
+            duration: "30 Min.",
+            price: "60 €",
+          },
+          {
+            zone: "Elektroepilation – Dauerhafte Haarentfernung – Gesicht",
+            duration: "60 Min.",
+            price: "100 €",
+          },
+          {
+            zone: "Elektroepilation – Dauerhafte Haarentfernung – Gesicht",
+            duration: "15 Min.",
+            price: "30 €",
+          },
         ],
       },
     ],
   },
 ];
+const icons: Record<string, string> = {
+  Gesicht: "face.png",
+  Körper: "body.png",
+  Intimbereich: "intimate.png",
+  Beine: "legs.png",
+  Spezialzonen: "special.png",
+  Gesichtsbehandlungen: "face.png",
+};
+const desktopGroups = (category: Category): Group[] =>
+  category.id === "laser"
+    ? [
+        {
+          name: "Einzelzonen",
+          treatments: category.groups
+            .slice(0, 4)
+            .flatMap((group) => group.treatments),
+        },
+        ...category.groups.slice(4),
+      ]
+    : category.groups;
 ---
 
 <section class="treatments" id="treatments">
   <div class="treatments-inner">
-    <!-- CATEGORY TABS -->
-
+    <header class="desktop-heading">
+      <p>ALLE PREISE AUF EINEN BLICK</p>
+      <h2>Preise &amp; Zonen</h2>
+    </header>
     <div
       class="category-tabs"
       role="tablist"
@@ -116,155 +473,177 @@ const categories = [
       {categories.map((category, index) => (
         <button
           type="button"
-          class:list={["category-tab", { active: index === 0 }]}
-          data-category={category.id}
+          class:list={["category-tab", category.id]}
           role="tab"
-          aria-selected={index === 0 ? "true" : "false"}
-          aria-controls={`panel-${category.id}`}
           id={`tab-${category.id}`}
+          aria-controls={`panel-${category.id}`}
+          aria-selected={index === 0 ? "true" : "false"}
           tabindex={index === 0 ? 0 : -1}
+          data-category={category.id}
         >
           {category.title}
         </button>
       ))}
     </div>
-
-    <!-- HEADING -->
-
-    <div class="treatments-heading">
+    <header class="compact-heading">
       <p class="category-title">Laser-Haarentfernung</p>
       <h2>Preise &amp; Zonen</h2>
-    </div>
-
-    <!-- CATEGORY PANELS -->
-
-    {categories.map((category, categoryIndex) => (
+    </header>
+    {categories.map((category, index) => (
       <div
         class="category-panel"
-        id={`panel-${category.id}`}
         role="tabpanel"
+        id={`panel-${category.id}`}
         aria-labelledby={`tab-${category.id}`}
         data-panel={category.id}
-        hidden={categoryIndex !== 0}
+        hidden={index !== 0}
       >
-        <!-- DESKTOP TABLE -->
-
-        <div class="desktop-table">
-          <div class="table-heading">
-            <span>Zone</span>
-            <span>Dauer</span>
-            <span>Preis</span>
-            <span>Buchen</span>
-          </div>
-
-          {category.groups
-            .flatMap((group) => group.treatments)
-            .map((item) => (
-              <div class="table-row">
-                <span>{item.zone}</span>
-                <span>{item.duration}</span>
-                <span class="price">{item.price}</span>
-
-                <div class="booking-actions">
-                  <a
-                    href={bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${item.zone} einzeln buchen`}
+        {category.id === "laser" && (
+          <p class="price-note">
+            Preise und Dauer laut Designvorlage; Paketangebote sind vorläufig. Verbindliche
+            Preise finden Sie bei der Online-Buchung.
+          </p>
+        )}
+        {[
+          { className: "desktop-groups", groups: desktopGroups(category) },
+          { className: "compact-groups", groups: category.groups },
+        ].map((layout) => (
+          <div class={layout.className}>
+            {layout.groups.map((group, i) => (
+              <details
+                class="treatment-group"
+                open={layout.className === "desktop-groups" ? i === 0 : i < 2}
+              >
+                <summary>
+                  <img
+                    src={`${iconPath}/${icons[group.name] || "special.png"}`}
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span>{group.name}</span>
+                  <svg
+                    class="chevron"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    aria-hidden="true"
                   >
-                    Einzeln
-                  </a>
-
-                  <a
-                    href={bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${item.zone} als Paket buchen`}
-                  >
-                    Paket
-                  </a>
-                </div>
-              </div>
-            ))}
-        </div>
-
-        <!-- TABLET & MOBILE ACCORDIONS -->
-
-        <div class="mobile-groups">
-          {category.groups.map((group, groupIndex) => (
-            <details class="treatment-group" open={groupIndex < 2}>
-              <summary>
-                <span class="group-name">
-                  <span class="group-icon">
-                    <img
-                      src={`${iconPath}/${groupIcons[group.name] || "special.png"}`}
-                      alt=""
-                      aria-hidden="true"
+                    <path
+                      d="m6 9 6 6 6-6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
                     />
-                  </span>
-
-                  {group.name}
-                </span>
-
-                <span class="group-chevron" aria-hidden="true">
-                  <img src={`${iconPath}/chevron.png`} alt="" />
-                </span>
-              </summary>
-
-              <div class="group-content">
-                <div class="mobile-table-heading">
-                  <span>Zone</span>
-                  <span>Dauer</span>
-                  <span>Preis</span>
-                  <span />
+                  </svg>
+                </summary>
+                <div class="group-content">
+                  <table
+                    class:list={[
+                      "price-table",
+                      {
+                        "with-intro":
+                          category.id === "laser" &&
+                          group.name === "Einzelzonen",
+                      },
+                    ]}
+                  >
+                    <thead>
+                      <tr>
+                        <th scope="col">Zone</th>
+                        <th scope="col">Dauer</th>
+                        {category.id === "laser" &&
+                          group.name === "Einzelzonen" && (
+                            <th class="intro-price" scope="col">
+                              Preis für 1. Termin (-30%)
+                            </th>
+                          )}
+                        <th scope="col">
+                          {category.id === "laser" &&
+                          group.name === "Einzelzonen"
+                            ? "Einzelpreis"
+                            : "Preis"}
+                        </th>
+                        <th scope="col">
+                          <span class="sr-only">Buchen</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {group.treatments.map((item) => (
+                        <tr>
+                          <td>{item.zone}</td>
+                          <td>{item.duration}</td>
+                          {category.id === "laser" &&
+                            group.name === "Einzelzonen" && (
+                              <td class="intro-price">
+                                {item.introductoryPrice || "–"}
+                              </td>
+                            )}
+                          <td class="price">{item.price}</td>
+                          <td>
+                            <a
+                              class="row-booking"
+                              href={item.bookingLink || bookingUrl}
+                              data-booking-modal="true"
+                              data-category={category.title}
+                              data-zone={item.zone}
+                              data-price={item.price}
+                              data-duration={item.duration}
+                              data-package-name={item.packageOffer?.name}
+                              data-package-description={item.packageOffer?.description}
+                              data-package-price={item.packageOffer?.price}
+                              data-package-discount={item.packageOffer?.discount}
+                              data-package-url={item.packageOffer?.url}
+                              data-series-title={item.seriesOffer?.title}
+                              data-series-price={item.seriesOffer?.price}
+                              data-series-description={item.seriesOffer?.description}
+                              data-series-url={item.seriesOffer?.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${item.zone} buchen`}
+                            >
+                              <span>BUCHEN</span>
+                              <svg
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="m9 5 7 7-7 7"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                />
+                              </svg>
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-
-                {group.treatments.map((item) => (
-                  <div class="mobile-treatment-row">
-                    <span class="treatment-zone">{item.zone}</span>
-
-                    <span class="treatment-duration">{item.duration}</span>
-
-                    <span class="treatment-price">{item.price}</span>
-
-                    <a
-                      class="treatment-booking"
-                      href={bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${item.zone} buchen`}
-                    >
-                      <img
-                        src={`${iconPath}/booking.png`}
-                        alt=""
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </details>
-          ))}
-        </div>
+              </details>
+            ))}
+          </div>
+        ))}
       </div>
     ))}
-
-    <!-- MAIN BOOKING BUTTON -->
-
     <a
       class="main-booking"
       href={bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
     >
-      JETZT TERMIN BUCHEN
-      <span class="booking-arrow" aria-hidden="true">
-        <img src={`${iconPath}/booking.png`} alt="" />
-      </span>
+      TERMIN BUCHEN
     </a>
   </div>
 </section>
-
+<BookingModal bookingUrl={bookingUrl} />
 <script>
   const treatmentSections =
     document.querySelectorAll<HTMLElement>(".treatments");
@@ -298,12 +677,17 @@ const categories = [
       }
     }
 
-    tabs.forEach((tab, index) => {
+    tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         activateTab(tab);
       });
 
       tab.addEventListener("keydown", (event) => {
+        const ordered = [...tabs].sort(
+          (a, b) =>
+            a.getBoundingClientRect().left - b.getBoundingClientRect().left,
+        );
+        const index = ordered.indexOf(tab);
         let nextIndex = index;
 
         switch (event.key) {
@@ -329,546 +713,355 @@ const categories = [
 
         event.preventDefault();
 
-        tabs[nextIndex].focus();
-        activateTab(tabs[nextIndex]);
+        ordered[nextIndex].focus();
+        activateTab(ordered[nextIndex]);
       });
     });
   });
 </script>
-
 <style>
-  /* ==============================
-     SECTION
-  ============================== */
-
   .treatments {
+    position: relative;
+    isolation: isolate;
     width: 100%;
-    padding: 60px 40px;
-    background: var(--color-background, #fff9f5);
-    font-family: var(--font-body, "Manrope", sans-serif);
-    color: var(--color-heading, #250702);
+    padding: 48px 40px;
+    background: var(--color-card);
+    color: var(--color-heading);
+    font-family: var(--font-body);
   }
 
   .treatments-inner {
-    width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-width);
+    margin: auto;
     min-width: 0;
-    margin: 0 auto;
   }
-
-  /* ==============================
-     CATEGORY TABS
-  ============================== */
-
+  .desktop-heading p {
+    font-family: var(--font-label);
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #a5803e;
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
   .category-tabs {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 30px;
+    gap: 24px;
     overflow-x: auto;
     scrollbar-width: none;
-    padding: 3px 3px 5px;
+    margin-bottom: 16px;
+    padding: 4px 2px;
   }
-
-  .category-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
   .category-tab {
-    flex: 1 0 auto;
-    padding: 12px 20px;
-    border: 1px solid #eed9d9;
-    border-radius: 50px;
-    background: #fff8f7;
-    color: #65464a;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 500;
-    white-space: nowrap;
+    flex: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    color: var(--color-muted);
+    font: 500 16px var(--font-body);
+    padding: 8px 0;
     cursor: pointer;
-    transition:
-      background 0.2s ease,
-      color 0.2s ease;
+    white-space: nowrap;
   }
-
-  .category-tab:hover {
-    background: #fcefed;
+  .category-tab[aria-selected="true"] {
+    color: var(--color-heading);
+    border-color: var(--color-gold);
   }
-
-  .category-tab.active {
-    background: var(--color-rose, #c27e8f);
-    border-color: var(--color-rose, #c27e8f);
-    color: #fff;
+  .category-tab.laser {
+    order: 0;
   }
-
-  /* ==============================
-     HEADING
-  ============================== */
-
-  .treatments-heading {
-    margin-bottom: 24px;
+  .category-tab.electro {
+    order: 1;
   }
-
-  .category-title {
-    margin: 0 0 3px;
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 1.6px;
-    color: #65464a;
+  .category-tab.cosmetic {
+    order: 2;
   }
-
-  .treatments-heading h2 {
-    margin: 0;
-    font-family: var(--font-heading, "Prata", serif);
-    font-size: 36px;
-    font-weight: 400;
-    letter-spacing: 2px;
-    line-height: 1.35;
-    color: #250702;
+  .category-tab.manicure {
+    order: 3;
   }
-
   .category-panel[hidden] {
     display: none !important;
   }
-
-  /* ==============================
-     DESKTOP TABLE
-  ============================== */
-
-  .desktop-table {
-    padding: 16px 24px;
-    border: 1px solid #eed9d9;
-    border-radius: 16px;
-    background: #fff8f7;
+  .compact-heading,
+  .compact-groups,
+  .main-booking {
+    display: none;
   }
-
-  .table-heading,
-  .table-row {
-    display: grid;
-    grid-template-columns:
-      minmax(0, 2fr)
-      minmax(0, 1fr)
-      minmax(0, 1fr)
-      minmax(180px, 1.3fr);
+  .price-note {
+    font-size: 12px;
+    color: var(--color-text);
+    margin: 0 0 12px;
+    line-height: 1.5;
+  }
+  .treatment-group {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  summary {
+    display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 18px;
+    font-weight: 500;
   }
-
-  .table-heading {
-    padding: 12px 0;
-    border-bottom: 1px solid #eed9d9;
-    font-size: 13px;
-    color: #948582;
+  summary::-webkit-details-marker {
+    display: none;
   }
-
-  .table-row {
-    min-height: 64px;
-    padding: 12px 0;
-    border-bottom: 1px solid #eed9d9;
-    font-size: 16px;
-    color: #250702;
+  summary img {
+    object-fit: contain;
+    flex: none;
   }
-
-  .table-row:last-child {
-    border-bottom: none;
+  summary .chevron {
+    margin-left: auto;
+    flex: none;
+    color: var(--color-muted);
   }
-
+  details[open] .chevron {
+    transform: rotate(180deg);
+  }
+  .group-content {
+    padding: 0 16px 12px;
+  }
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+  }
+  .price-table th {
+    text-align: left;
+    font: 500 11px var(--font-label);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text);
+    padding: 8px 6px;
+  }
+  .price-table td {
+    padding: 10px 6px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  .price-table th:first-child {
+    width: 44%;
+  }
+  .price-table th:nth-child(2) {
+    width: 18%;
+  }
+  .price-table th:last-child {
+    width: 20%;
+  }
+  .price-table.with-intro th:first-child {
+    width: 30%;
+  }
+  .price-table.with-intro th:nth-child(2) {
+    width: 15%;
+  }
+  .price-table.with-intro th:nth-child(3) {
+    width: 20%;
+  }
+  .price-table.with-intro th:last-child {
+    width: 20%;
+  }
+  .price-table td:last-child {
+    text-align: right;
+  }
   .price {
     font-weight: 500;
   }
-
-  .booking-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .booking-actions a {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 80px;
-    min-height: 36px;
-    padding: 8px 16px;
-    border: 1px solid #c27e8f;
-    border-radius: 50px;
-    background: transparent;
-    color: #a96075;
-    font-size: 13px;
-    text-decoration: none;
-    transition: background 0.2s ease;
-  }
-
-  .booking-actions a:first-child {
-    background: #c27e8f;
-    color: #fff;
-  }
-
-  .booking-actions a:hover {
-    background: #a96075;
-    color: #fff;
-  }
-
-  /* ==============================
-     MAIN BOOKING BUTTON
-  ============================== */
-
+  .row-booking,
   .main-booking {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    width: 100%;
-    max-width: 360px;
-    min-height: 46px;
-    margin: 24px auto 0;
-    padding: 8px 20px;
+    background: var(--color-rose);
+    color: white;
     border-radius: 50px;
-    background: var(--color-rose, #c27e8f);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-align: center;
     text-decoration: none;
-    transition: background 0.2s ease;
-  }
-
-  .main-booking:hover {
-    background: var(--color-rose-hover, #a96075);
-  }
-
-  .main-booking:active {
-    background: var(--color-rose-pressed, #87495e);
-  }
-
-  .booking-arrow {
-    display: flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
-    height: 25px;
-    flex-shrink: 0;
   }
-
-  .booking-arrow img {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
+  .row-booking {
+    display: inline-flex;
+    width: 100%;
+    max-width: 160px;
+    min-height: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 4px 8px;
   }
-
-  .mobile-groups {
+  .row-booking svg {
     display: none;
   }
-
-  /* ==============================
-     TABLET
-  ============================== */
-
+  .row-booking:hover,
+  .main-booking:hover {
+    background: var(--color-rose-hover);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   @media (max-width: 1100px) {
     .treatments {
-      padding: 40px 32px;
+      padding: 24px 30px;
+      background: var(--color-background);
     }
 
+    .desktop-heading,
+    .desktop-groups {
+      display: none;
+    }
+    .compact-heading,
+    .compact-groups {
+      display: block;
+    }
     .category-tabs {
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
-
     .category-tab {
-      flex: 0 0 auto;
-      padding: 8px 16px;
-      font-size: 14px;
+      order: 0 !important;
+      border: 1px solid var(--color-border);
+      border-radius: 50px;
+      background: white;
+      padding: 7px 12px;
+      font-size: 12px;
     }
-
-    .treatments-heading {
+    .category-tab[aria-selected="true"] {
+      background: var(--color-rose);
+      color: white;
+      border-color: var(--color-rose);
+    }
+    .category-title {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--color-muted);
+      margin: 0 0 4px;
+    }
+    h2 {
+      font-size: 30px;
       margin-bottom: 16px;
     }
-
-    .treatments-heading h2 {
-      font-size: 32px;
+    summary {
+      font-size: 15px;
+      padding: 9px 12px;
     }
-
-    .desktop-table {
-      display: none;
+    summary img {
+      width: 22px;
+      height: 22px;
     }
-
-    .mobile-groups {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    /* ACCORDION */
-
-    .treatment-group {
-      width: 100%;
-      min-width: 0;
-      padding: 7px;
-      border: 1px solid #eed9d9;
-      border-radius: 8px;
-      background: #fff8f7;
-    }
-
-    .treatment-group summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 30px;
-      gap: 10px;
-      list-style: none;
-      cursor: pointer;
-      font-size: 16px;
-      color: #250702;
-    }
-
-    .treatment-group summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .treatment-group summary::marker {
-      content: "";
-    }
-
-    .group-name {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .group-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #fcefed;
-    }
-
-    .group-icon img {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 24px;
-      max-height: 24px;
-      object-fit: contain;
-    }
-
-    .group-chevron {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      transform: rotate(180deg);
-      transition: transform 0.2s ease;
-    }
-
-    .group-chevron img {
-      width: auto;
-      height: auto;
-      max-width: 24px;
-      max-height: 24px;
-    }
-
-    .treatment-group[open] .group-chevron {
-      transform: rotate(0deg);
-    }
-
-    /* ACCORDION CONTENT */
-
     .group-content {
-      padding-top: 7px;
+      padding: 0 10px 8px;
     }
-
-    .mobile-table-heading,
-    .mobile-treatment-row {
-      display: grid;
-      grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 0.4fr)
-        minmax(0, 0.35fr)
-        43px;
-      align-items: center;
-      gap: 12px;
+    .price-table {
+      font-size: 13px;
     }
-
-    .mobile-table-heading {
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: #948582;
+    .price-table th {
+      font-size: 10px;
+      text-transform: none;
+      letter-spacing: 0;
     }
-
-    .mobile-treatment-row {
-      min-height: 43px;
-      padding: 8px 0;
-      border-bottom: 1px solid #eed9d9;
-      font-size: 16px;
-      font-weight: 400;
-      color: #250702;
+    .price-table th:first-child {
+      width: 48%;
     }
-
-    .mobile-treatment-row:first-of-type {
-      padding-top: 0;
+    .price-table th:nth-child(2) {
+      width: 25%;
     }
-
-    .mobile-treatment-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+    .price-table th:last-child {
+      width: 42px;
     }
-
-    .treatment-zone {
-      min-width: 0;
-      overflow-wrap: anywhere;
+    .price-table td {
+      padding: 8px 4px;
     }
-
-    .treatment-duration,
-    .treatment-price {
-      white-space: nowrap;
+    .row-booking {
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      padding: 0;
     }
-
-    /* ROUND BOOKING BUTTON */
-
-    .treatment-booking {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 43px;
-      height: 43px;
-      border-radius: 50%;
-      background: #c27e8f;
-      text-decoration: none;
-      transition: background 0.2s ease;
+    .row-booking span {
+      display: none;
     }
-
-    .treatment-booking img {
+    .row-booking svg {
       display: block;
-      width: auto;
-      height: auto;
-      max-width: 26.16px;
-      max-height: 26.16px;
-      object-fit: contain;
     }
-
-    .treatment-booking:hover {
-      background: #a96075;
-    }
-
-    .treatment-booking:active {
-      background: #87495e;
-    }
-
     .main-booking {
-      max-width: none;
-      margin-top: 16px;
+      display: flex;
+      width: 100%;
+      min-height: 42px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-top: 12px;
     }
   }
-
-  /* ==============================
-     MOBILE
-  ============================== */
-
   @media (max-width: 700px) {
     .treatments {
-      padding: 25px 20px;
-    }
-
-    .category-tabs {
-      gap: 5px;
-      margin-bottom: 24px;
-    }
-
-    .category-tab {
-      min-height: 30px;
-      padding: 5px 11px;
-      font-size: 13px;
-      line-height: 18px;
-    }
-
-    .treatments-heading {
-      margin-bottom: 10px;
+      padding: 20px;
+      background: var(--color-card);
     }
 
     .category-title {
-      font-size: 16px;
-      line-height: 22px;
-      letter-spacing: 1.6px;
+      display: none;
     }
-
-    .treatments-heading h2 {
-      font-size: 20px;
-      line-height: 27px;
-      letter-spacing: 2px;
-    }
-
-    .treatment-group summary {
-      font-size: 14px;
-    }
-
-    .mobile-table-heading,
-    .mobile-treatment-row {
-      grid-template-columns:
-        minmax(0, 1fr)
-        58px
-        48px
-        43px;
-      gap: 8px;
-    }
-
-    .mobile-table-heading {
-      font-size: 10px;
-    }
-
-    .mobile-treatment-row {
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .main-booking {
-      min-height: 44px;
-      font-size: 14px;
-    }
-  }
-
-  /* ==============================
-     SMALL MOBILE
-  ============================== */
-
-  @media (max-width: 360px) {
-    .treatments {
-      padding-inline: 12px;
-    }
-
-    .mobile-table-heading,
-    .mobile-treatment-row {
-      grid-template-columns:
-        minmax(0, 1fr)
-        48px
-        42px
-        43px;
+    .category-tabs {
+      margin-bottom: 8px;
       gap: 5px;
     }
-
-    .mobile-treatment-row {
-      font-size: 12px;
-    }
-
     .category-tab {
-      font-size: 12px;
+      font-size: 11px;
+      padding: 6px 9px;
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .category-tab,
-    .booking-actions a,
-    .group-chevron,
-    .treatment-booking,
+    h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    .price-note {
+      font-size: 11px;
+    }
+    summary {
+      font-size: 13px;
+      padding: 8px;
+    }
+    .group-content {
+      padding: 0 6px 6px;
+    }
+    .price-table {
+      font-size: 11px;
+    }
+    .price-table th {
+      font-size: 9px;
+    }
+    .price-table th:first-child {
+      width: 43%;
+    }
+    .price-table th:nth-child(2) {
+      width: 24%;
+    }
+    .price-table th:last-child {
+      width: 34px;
+    }
+    .price-table td {
+      padding: 7px 3px;
+    }
+    .row-booking {
+      width: 30px;
+      height: 30px;
+      min-height: 30px;
+    }
     .main-booking {
-      transition: none;
+      min-height: 38px;
+      font-size: 12px;
     }
   }
 </style>

@@ -89,8 +89,7 @@ const preparationGroups = [
         <span class="desktop-title">Vorbereitung und Nachsorge</span>
 
         <span class="responsive-title">
-          Für ein sicheres und optimales
-          <span class="gold-text">Ergebnis</span>
+          Für ein sicheres und optimales{" "}<span class="gold-text">Ergebnis</span>
         </span>
       </h2>
 
@@ -226,7 +225,7 @@ const preparationGroups = [
     width: 100%;
     padding: 60px 40px;
 
-    background: var(--color-background, #fff9f5);
+    background: var(--color-card, #fff8f7);
     font-family: var(--font-body, "Manrope", sans-serif);
     color: var(--color-heading, #250702);
   }
@@ -525,6 +524,7 @@ const preparationGroups = [
   @media (max-width: 1100px) {
     .preparation-section {
       padding: 40px 32px;
+      background: var(--color-background, #fff9f5);
     }
 
     /* SECTION HEADING */
@@ -780,6 +780,23 @@ const preparationGroups = [
 
     .preparation-card {
       padding: 32px;
+    }
+  }
+  /* Original decorative asset from Figma */
+  @media (max-width: 1100px) {
+    .preparation-section {
+      background-image: url("/images/preparation/gold-wave.svg");
+      background-repeat: no-repeat;
+      background-size: min(100%, 691px) auto;
+      background-position: right center;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .preparation-section {
+      background-color: var(--color-card, #fff8f7);
+      background-size: 135% auto;
+      background-position: center calc(100% + 45px);
     }
   }
 </style>

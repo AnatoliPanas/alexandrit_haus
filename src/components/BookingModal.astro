@@ -1,0 +1,112 @@
+---
+const { bookingUrl } = Astro.props;
+---
+<dialog id="treatment-booking-modal" class="booking-dialog" aria-labelledby="booking-modal-title">
+  <div class="modal-content">
+    <button class="modal-close" type="button" aria-label="Schließen" autofocus>×</button>
+    <p class="eyebrow" data-zone></p>
+    <h2 id="booking-modal-title">Wie möchtest du starten?</h2>
+    <div class="recommendation" data-package hidden>
+      <div class="package-top"><span>Unsere Empfehlung</span><span class="discount" data-discount></span></div>
+      <div class="package-body"><div><h3 data-package-name></h3><p data-package-description></p></div><div><strong data-package-price></strong><small>1 Sitzung</small></div></div>
+      <a class="secondary" data-package-link href={bookingUrl} target="_blank" rel="noopener noreferrer">PAKET BUCHEN</a>
+    </div>
+    <p class="separator" data-separator hidden>oder direkt buchen</p>
+    <fieldset class="choices">
+      <legend class="visually-hidden">Buchungsart</legend>
+      <label class="choice"><input type="radio" name="booking-kind" value="single" checked /><span>Einzeltermin</span><strong data-price></strong><small data-duration></small></label>
+      <label class="choice" data-series hidden><input type="radio" name="booking-kind" value="series" /><span data-series-title></span><strong data-series-price></strong><small data-series-description></small></label>
+    </fieldset>
+    <p class="price-notice">Verbindliche Preise und verfügbare Termine finden Sie bei der Online-Buchung.</p>
+    <a class="primary" data-confirm href={bookingUrl} target="_blank" rel="noopener noreferrer">EINZELTERMIN BUCHEN</a>
+  </div>
+</dialog>
+<script>
+  const modal = document.querySelector<HTMLDialogElement>("#treatment-booking-modal");
+  if (modal) {
+    const dialog = modal;
+    const single = dialog.querySelector<HTMLInputElement>('input[value="single"]')!;
+    const series = dialog.querySelector<HTMLInputElement>('input[value="series"]')!;
+    const confirm = dialog.querySelector<HTMLAnchorElement>('[data-confirm]')!;
+    const packageLink = dialog.querySelector<HTMLAnchorElement>('[data-package-link]')!;
+    let trigger: HTMLAnchorElement | null = null;
+    let singleUrl = confirm.href;
+    let seriesUrl = '';
+    let previousOverflow = '';
+    function put(selector: string, value = '') { const el = dialog.querySelector<HTMLElement>(selector); if (el) el.textContent = value; }
+    function show(selector: string, visible: boolean) { const el = dialog.querySelector<HTMLElement>(selector); if (el) el.hidden = !visible; }
+    function updateChoice() {
+      confirm.textContent = series.checked ? 'SITZUNGSSERIE BUCHEN' : 'EINZELTERMIN BUCHEN';
+      confirm.href = series.checked ? seriesUrl : singleUrl;
+    }
+    document.querySelectorAll<HTMLAnchorElement>('.treatments [data-booking-modal]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        trigger = link;
+        const d = link.dataset;
+        singleUrl = link.href;
+        seriesUrl = d.seriesUrl || '';
+        put('[data-zone]', `${d.category} · ${d.zone}`);
+        put('[data-price]', d.price);
+        put('[data-duration]', d.duration);
+        const hasPackage = Boolean(d.packageName && d.packagePrice && d.packageUrl);
+        show('[data-package]', hasPackage);
+        show('[data-separator]', hasPackage);
+        put('[data-package-name]', d.packageName);
+        put('[data-package-description]', d.packageDescription);
+        put('[data-package-price]', d.packagePrice);
+        put('[data-discount]', d.packageDiscount);
+        packageLink.href = d.packageUrl || singleUrl;
+        const hasSeries = Boolean(d.seriesTitle && d.seriesPrice && seriesUrl);
+        show('[data-series]', hasSeries);
+        series.disabled = !hasSeries;
+        put('[data-series-title]', d.seriesTitle);
+        put('[data-series-price]', d.seriesPrice);
+        put('[data-series-description]', d.seriesDescription);
+        single.checked = true;
+        series.checked = false;
+        updateChoice();
+        previousOverflow = document.body.style.overflow;
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    dialog.addEventListener('change', updateChoice);
+    dialog.querySelector('.modal-close')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
+    dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; trigger?.focus(); });
+  }
+</script>
+<style>
+  .booking-dialog { border:0; border-radius:16px; padding:0; width:min(680px, calc(100% - 32px)); max-height:calc(100dvh - 32px); margin:auto; overflow:auto; background:white; color:var(--color-heading,#250702); font-family:var(--font-body,Manrope,sans-serif); box-shadow:0 12px 50px #25070226; }
+  .booking-dialog::backdrop { background:rgb(37 7 2 / 38%); }
+  .modal-content { position:relative; padding:28px; }
+  .modal-close { position:absolute; top:10px; right:12px; width:36px; height:36px; border:0; background:transparent; color:inherit; font-size:26px; cursor:pointer; }
+  .eyebrow { color:#92723b; font-size:12px; letter-spacing:2px; text-transform:uppercase; margin:0 32px 20px 0; overflow-wrap:anywhere; }
+  h2 { font:400 32px/1.3 var(--font-heading,Prata,serif); margin:0 0 16px; }
+  .recommendation { background:linear-gradient(110deg,#fff9f5,#f6e1e3); border:1px solid #eed9d9; border-radius:16px; padding:16px; }
+  .package-top,.package-body { display:flex; justify-content:space-between; align-items:start; gap:12px; margin-bottom:16px; }
+  .package-top { font-size:13px; color:#87495e; letter-spacing:1px; }
+  .discount { background:#a96075; color:white; border-radius:20px; padding:3px 8px; font-size:10px; }
+  .discount:empty { display:none; }
+  h3 { font-size:24px; font-weight:500; margin:0 0 4px; }
+  .package-body p { font-size:14px; margin:0; }
+  strong { display:block; font-size:26px; font-weight:700; }
+  small { display:block; font-size:12px; color:#65464a; }
+  .separator { text-align:center; font-size:14px; margin:32px 0; }
+  .choices { border:0; padding:0; margin:0 0 20px; display:flex; gap:16px; min-width:0; }
+  .choice { flex:1; min-width:0; position:relative; display:flex; flex-direction:column; gap:6px; border:1px solid #e7ddda; border-radius:16px; padding:16px; cursor:pointer; overflow-wrap:anywhere; }
+  .choice:has(input:checked) { border-color:#c27e8f; background:#fff8f7; }
+  .choice input { accent-color:#87495e; align-self:flex-end; margin:0; }
+  .choice span { font-size:14px; }
+  .primary,.secondary { display:flex; align-items:center; justify-content:center; text-align:center; border-radius:50px; min-height:44px; padding:10px 16px; font-size:14px; letter-spacing:1px; text-decoration:none; }
+  .primary { background:#a96075; color:white; }
+  .primary:hover { background:#87495e; }
+  .secondary { background:white; border:1px solid #c9aeb5; color:#250702; max-width:280px; }
+  .price-notice { font-size:12px; color:#65464a; margin:0 0 16px; line-height:1.5; }
+  [hidden] { display:none !important; }
+  .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  @media(max-width:700px) { .modal-content { padding:20px; } h2 { font-size:25px; } .choices { gap:8px; } .choice { padding:12px; } strong { font-size:22px; } .primary,.secondary { font-size:12px; } }
+  @media(max-width:380px) { .choices { flex-direction:column; } }
+</style>
