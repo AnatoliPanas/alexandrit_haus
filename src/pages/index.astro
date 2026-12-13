@@ -14,17 +14,44 @@ import BookingCta from "../components/BookingCTA.astro";
 import Footer from "../components/Footer.astro";
 
 import "../styles/global.css";
+
+const title = "AlexandritHaus – Laser-Haarentfernung & Beauty in Lindau";
+
+const description =
+	"Entdecken Sie AlexandritHaus in Lindau am Bodensee: Laser-Haarentfernung, Elektroepilation, Kosmetologie und Maniküre. Jetzt Ihren Termin online buchen.";
 ---
 
+<!doctype html>
 <html lang="de">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<title>AlexandritHaus</title>
+		<!-- SEO -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="AlexandritHaus" />
+		<meta name="theme-color" content="#fff9f5" />
+
+		<!-- Favicon -->
+		<link rel="icon" type="image/svg+xml" href="/image/logo.svg" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="de_DE" />
+		<meta property="og:site_name" content="AlexandritHaus" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+
+		<!-- Social Media -->
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
 	</head>
+
 	<body>
 		<Header />
+
 		<main>
 			<Hero />
 			<AktionenBlockEins />
@@ -38,6 +65,7 @@ import "../styles/global.css";
 			<Bewertungen />
 			<BookingCta />
 		</main>
+
 		<Footer />
 	</body>
 </html>
