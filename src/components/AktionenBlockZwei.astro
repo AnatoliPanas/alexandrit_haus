@@ -1,0 +1,567 @@
+<section class="aktionen-zwei">
+  <div class="aktionen-zwei-header">
+    <span class="aktionen-zwei-label">AKTIONEN</span>
+
+    <div class="aktionen-zwei-heading">
+      <h2>Unsere aktuellen Angebote</h2>
+      <p>
+        Profitieren Sie von zeitlich begrenzten Specials und sparen Sie bei
+        Ihren Lieblingsbehandlungen
+      </p>
+    </div>
+  </div>
+
+  <div class="aktionen-zwei-slider">
+    <div class="aktionen-zwei-controls">
+      <button
+        class="aktionen-zwei-arrow aktionen-zwei-prev"
+        type="button"
+        aria-label="Vorherige Angebote"
+      >
+        ←
+      </button>
+
+      <button
+        class="aktionen-zwei-arrow aktionen-zwei-next"
+        type="button"
+        aria-label="Weitere Angebote"
+      >
+        →
+      </button>
+    </div>
+
+    <div class="aktionen-zwei-track">
+      <div
+        class="aktionen-zwei-card"
+        style="--card-bg-desktop: url('/images/aktionen_block_zwei/angebot_1.svg');
+               --card-bg-mobile: url('/images/aktionen_block_zwei/angebot_1_mobile.svg');"
+      >
+        <div class="aktionen-zwei-card-content">
+          <div class="aktionen-zwei-card-info">
+            <h3>Beine komplett</h3>
+
+            <div class="aktionen-zwei-price">
+              <span>Statt €190 nur</span>
+              <div class="aktionen-zwei-price-badge">€ 150</div>
+            </div>
+          </div>
+
+          <a
+            class="aktionen-zwei-book"
+            href="https://example.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>JETZT BUCHEN</span>
+            <span class="aktionen-zwei-book-arrow"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Zweite Angebotskarte -->
+      <div
+        class="aktionen-zwei-card aktionen-zwei-card--wide"
+        style="--card-bg-desktop: url('/images/aktionen_block_zwei/angebot_2.svg');
+               --card-bg-mobile: url('/images/aktionen_block_zwei/angebot_2_mobile.svg');"
+      >
+        <div class="aktionen-zwei-card-content">
+          <div class="aktionen-zwei-card-info">
+            <h3>Gesicht komplett</h3>
+
+            <div class="aktionen-zwei-price">
+              <span>Statt €110 nur</span>
+              <div class="aktionen-zwei-price-badge">€ 80</div>
+            </div>
+          </div>
+
+          <a
+            class="aktionen-zwei-book"
+            href="https://example.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>JETZT BUCHEN</span>
+            <span class="aktionen-zwei-book-arrow"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dritte Angebotskarte -->
+      <div
+        class="aktionen-zwei-card aktionen-zwei-card--wide aktionen-zwei-card--discount"
+        style="--card-bg-desktop: url('/images/aktionen_block_zwei/angebot_3.svg');
+               --card-bg-mobile: url('/images/aktionen_block_zwei/angebot_3_mobile.svg');"
+      >
+        <div class="aktionen-zwei-card-content">
+          <div class="aktionen-zwei-card-info">
+            <h3>Gesicht komplett</h3>
+
+            <div class="aktionen-zwei-price">
+              <div class="aktionen-zwei-price-badge">-20%</div>
+            </div>
+          </div>
+
+          <a
+            class="aktionen-zwei-book"
+            href="https://example.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>JETZT BUCHEN</span>
+            <span class="aktionen-zwei-book-arrow"></span>
+          </a>
+        </div>
+      </div>
+      <div
+        class="aktionen-zwei-card"
+        style="--card-bg-desktop: url('/images/aktionen_block_zwei/angebot_4.svg');
+               --card-bg-mobile: url('/images/aktionen_block_zwei/angebot_4_mobile.svg');"
+      >
+        <div class="aktionen-zwei-card-content">
+          <div class="aktionen-zwei-card-info">
+            <h3>Test</h3>
+
+            <div class="aktionen-zwei-price">
+              <span>Statt €45 nur</span>
+              <div class="aktionen-zwei-price-badge">€ 23</div>
+            </div>
+          </div>
+
+          <a
+            class="aktionen-zwei-book"
+            href="https://example.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>JETZT BUCHEN</span>
+            <span class="aktionen-zwei-book-arrow"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .aktionen-zwei {
+    width: min(1199px, calc(100% - 40px));
+    margin: 48px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .aktionen-zwei-header {
+    width: 890px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .aktionen-zwei-label {
+    width: 100%;
+    height: 39px;
+    font-family: var(--font-label);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 39px;
+    letter-spacing: 0.2em;
+    background: linear-gradient(91.43deg, #e8bb61 -26.74%, #826936 117.04%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .aktionen-zwei-heading h2 {
+    width: 828px;
+    max-width: 100%;
+    height: 87px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 87px;
+    color: #270317;
+  }
+
+  .aktionen-zwei-heading p {
+    width: 890px;
+    max-width: 100%;
+    height: 22px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #65464a;
+  }
+
+  .aktionen-zwei-slider {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .aktionen-zwei-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .aktionen-zwei-arrow {
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #c27e8f;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #c27e8f;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .aktionen-zwei-next {
+    background: #c27e8f;
+    color: #ffffff;
+  }
+
+  .aktionen-zwei-track {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 33px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .aktionen-zwei-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aktionen-zwei-card {
+    position: relative;
+    flex: 0 0 413px;
+    width: 413px;
+    height: 282px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    scroll-snap-align: start;
+    background-image: var(
+      --card-bg-desktop,
+      url("/images/aktionen_block_zwei/promo-backdrop.svg")
+    );
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .aktionen-zwei-card-content {
+    position: absolute;
+    top: 32px;
+    left: 30px;
+    width: 292px;
+    height: 229px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  /* Breiterer Inhalt für die zweite und dritte Karte */
+  .aktionen-zwei-card--wide .aktionen-zwei-card-content {
+    width: 331px;
+  }
+
+  /* Größerer Abstand beim Rabattangebot */
+  .aktionen-zwei-card--discount .aktionen-zwei-card-info {
+    gap: 55px;
+  }
+
+  .aktionen-zwei-card-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .aktionen-zwei-card-info h3 {
+    width: 100%;
+    height: 54px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 54px;
+    color: #3e292c;
+  }
+
+  .aktionen-zwei-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .aktionen-zwei-price > span {
+    height: 27px;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 27px;
+    color: #65464a;
+  }
+
+  .aktionen-zwei-price-badge {
+    width: 136px;
+    height: 51px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1px 22px;
+    border-radius: 100px;
+    background: #fff9f5;
+    color: #87495e;
+    font-family: var(--font-body);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 49px;
+    white-space: nowrap;
+  }
+
+  .aktionen-zwei-book {
+    width: 264px;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    border-radius: 333px;
+    background: #c27e8f;
+    color: #fff7f6;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 27px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .aktionen-zwei-book-arrow {
+    width: 22px;
+    height: 0;
+    flex: 0 0 22px;
+    border-top: 2px solid #fff7f6;
+    position: relative;
+  }
+
+  .aktionen-zwei-book-arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -5px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #fff7f6;
+    border-right: 2px solid #fff7f6;
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 1199px) {
+    .aktionen-zwei-card {
+      background-image: var(
+        --card-bg-mobile,
+        var(
+          --card-bg-desktop,
+          url("/images/aktionen_block_zwei/promo-backdrop.svg")
+        )
+      );
+      width: 100%;
+      height: 80px;
+      flex: 0 0 80px;
+      padding: 6px;
+      border-radius: 8px;
+    }
+
+    .aktionen-zwei-card-content {
+      position: static;
+      width: 100%;
+      height: 68px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .aktionen-zwei-card-info {
+      width: 99px;
+      height: 68px;
+      flex: 0 0 99px;
+      gap: 14px;
+    }
+
+    .aktionen-zwei-card-info h3 {
+      height: 19px;
+      font-size: 14px;
+      line-height: 19px;
+    }
+
+    .aktionen-zwei-price {
+      gap: 1px;
+    }
+
+    .aktionen-zwei-price > span {
+      height: 14px;
+      font-size: 10px;
+      line-height: 14px;
+      text-decoration: line-through;
+    }
+
+    .aktionen-zwei-price-badge {
+      width: auto;
+      min-width: 50px;
+      height: 20px;
+      padding: 1px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+    }
+
+    .aktionen-zwei-book {
+      width: 125px;
+      height: 30px;
+      flex: 0 0 125px;
+      padding: 5px;
+      gap: 7px;
+      font-size: 10px;
+      line-height: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    .aktionen-zwei-book-arrow {
+      width: 12px;
+      flex-basis: 12px;
+    }
+
+    .aktionen-zwei-book-arrow::after {
+      width: 6px;
+      height: 6px;
+      top: -4px;
+    }
+
+    .aktionen-zwei-slider {
+      width: 100%;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .aktionen-zwei-controls {
+      display: none;
+    }
+
+    .aktionen-zwei-track {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .aktionen-zwei {
+      gap: 15px;
+    }
+
+    .aktionen-zwei-header {
+      width: 100%;
+      gap: 5px;
+    }
+
+    .aktionen-zwei-label {
+      width: 100%;
+      height: 15px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 15px;
+      letter-spacing: 0.15em;
+    }
+
+    .aktionen-zwei-heading {
+      width: 272px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .aktionen-zwei-heading h2 {
+      width: 272px;
+      height: auto;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 28px;
+      color: #250702;
+    }
+
+    .aktionen-zwei-heading p {
+      width: 272px;
+      height: auto;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      color: #948582;
+    }
+    .aktionen-zwei-card-content {
+      box-sizing: border-box;
+    }
+
+    .aktionen-zwei-card--wide .aktionen-zwei-card-content {
+      width: 100%;
+    }
+
+    .aktionen-zwei-card--discount .aktionen-zwei-card-info {
+      gap: 14px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".aktionen-zwei").forEach((section) => {
+    const track = section.querySelector(".aktionen-zwei-track");
+    const prev = section.querySelector(".aktionen-zwei-prev");
+    const next = section.querySelector(".aktionen-zwei-next");
+
+    if (!track || !prev || !next) return;
+
+    const scrollCards = (direction: number) => {
+      const card = track.querySelector(".aktionen-zwei-card");
+      if (!card) return;
+
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const distance = card.getBoundingClientRect().width + gap;
+
+      track.scrollBy({
+        left: direction * distance,
+        behavior: "smooth",
+      });
+    };
+
+    prev.addEventListener("click", () => scrollCards(-1));
+    next.addEventListener("click", () => scrollCards(1));
+  });
+</script>
