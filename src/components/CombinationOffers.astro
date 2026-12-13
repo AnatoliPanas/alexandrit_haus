@@ -7,23 +7,23 @@ const offers = [
     title: "Bikini & Achseln",
     description: "Zwei Zonen in einem Paket",
     price: "ab €89",
-    image: "/images/offers/bikini-achseln.png",
+    image: "/images/offers/bikini-achseln.webp",
     popular: true,
   },
   {
     id: 2,
-    title: "Bikini & Achseln",
-    description: "Zwei Zonen in einem Paket",
-    price: "ab €89",
-    image: "/images/offers/bikini-achseln.png",
+    title: "Gesicht (3 Zonen)",
+    description: "",
+    price: "ab €70",
+    image: "/images/offers/gesicht.webp",
     popular: false,
   },
   {
     id: 3,
-    title: "Bikini & Achseln",
-    description: "Zwei Zonen in einem Paket",
-    price: "ab €89",
-    image: "/images/offers/bikini-achseln.png",
+    title: "Intim komplett + Achseln + Unterschenkel",
+    description: "",
+    price: "ab €190",
+    image: "/images/offers/intim-komplett.webp",
     popular: false,
   },
 ];
@@ -40,8 +40,6 @@ const offers = [
         Unsere beliebten
         <span>Behandlungspakete</span>
       </h2>
-
-      <div class="offers-divider"></div>
 
       <p>
         Kombiniere mehrere Behandlungszonen in einem Paket und profitiere von
@@ -94,7 +92,7 @@ const offers = [
 
               <div class="offer-description">
                 <h3>{offer.title}</h3>
-                <p>{offer.description}</p>
+                {offer.description && <p>{offer.description}</p>}
               </div>
 
               <div class="offer-bottom">
@@ -173,7 +171,9 @@ const offers = [
     function scrollOffers(direction: number) {
       if (!list) return;
 
-      const card = list.querySelector<HTMLElement>(".offer-card");
+      const card = Array.from(
+        list.querySelectorAll<HTMLElement>(".offer-card"),
+      ).find((item) => item.offsetWidth > 0);
 
       if (!card) return;
 
@@ -222,7 +222,7 @@ const offers = [
     width: 100%;
     padding: 60px 40px;
 
-    background: var(--color-card);
+    background: var(--color-white);
     border-block: 1px solid #eed9d9;
   }
 
@@ -277,15 +277,9 @@ const offers = [
     color: transparent;
   }
 
-  .offers-divider {
-    width: 100%;
-    height: 1px;
-    margin: 20px 0;
-
-    background: var(--color-gold);
-  }
   .offers-intro p {
     max-width: 420px;
+    margin-top: 20px;
     margin-bottom: 24px;
 
     font-family: var(--font-body);
@@ -848,6 +842,82 @@ const offers = [
     .offers-all {
       font-size: 13px;
       letter-spacing: 1px;
+    }
+  }
+
+  .combination-offers {
+    position: relative;
+    isolation: isolate;
+  }
+  .offers-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .offer-card:not(.offer-popular) {
+    background: var(--color-white);
+  }
+  @media (min-width: 701px) {
+    .combination-offers::before {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 8px;
+      width: 70px;
+      height: 73px;
+      background: url("/images/offers/gold-ring.svg") center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .offers-inner {
+      grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr);
+      gap: 20px;
+    }
+    .offers-intro h2 {
+      font-size: clamp(24px, 3.8vw, 32px);
+      line-height: 1.15;
+    }
+    .offers-intro p {
+      margin-top: 14px;
+      margin-bottom: 32px;
+    }
+    .offers-list {
+      gap: 18px;
+    }
+    .offer-card {
+      flex: 0 0 calc((100% - 18px) / 2);
+      min-width: 0;
+      height: auto;
+      min-height: 190px;
+      padding: 10px;
+      gap: 8px;
+      background: var(--color-card);
+      box-shadow: none;
+    }
+    .offer-image {
+      height: auto;
+      aspect-ratio: 331 / 164;
+    }
+    .offer-badge {
+      display: none;
+    }
+    .offer-description h3 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+    .offer-booking {
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      padding-inline: 5px;
+    }
+    .offer-price {
+      font-size: 14px;
+    }
+    .offers-navigation button:not(:disabled) {
+      background: var(--color-rose);
+      color: white;
+      border-color: var(--color-rose);
     }
   }
 </style>

@@ -22,7 +22,7 @@ const reviews = [
     initials: "AM",
     date: "vor 2 Wochen",
     rating: 5,
-    avatar: "",
+    avatar: `${iconPath}/anna-avatar.svg`,
     text: "Sehr angenehme Atmosphäre und eine freundliche Beratung. Ich habe mich während der Behandlung gut aufgehoben gefühlt.",
   },
   {
@@ -32,6 +32,14 @@ const reviews = [
     rating: 5,
     avatar: "",
     text: "Ich bin sehr zufrieden mit dem Ergebnis! Die Beratung war herzlich und professionell. Das Team hat sich viel Zeit genommen und ich habe mich rundum wohlgefühlt.",
+  },
+  {
+    name: "Anna M.",
+    initials: "AM",
+    date: "vor 2 Wochen",
+    rating: 5,
+    avatar: `${iconPath}/anna-avatar.svg`,
+    text: "Sehr angenehme Atmosphäre und eine freundliche Beratung. Ich habe mich während der Behandlung gut aufgehoben gefühlt.",
   },
 ];
 ---
@@ -66,7 +74,7 @@ const reviews = [
         type="button"
         aria-label="Vorherige Bewertung"
       >
-        <img src={`${iconPath}/arrow-left.svg`} alt="" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
 
       <button
@@ -74,7 +82,7 @@ const reviews = [
         type="button"
         aria-label="Nächste Bewertung"
       >
-        <img src={`${iconPath}/arrow-right.svg`} alt="" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
     </div>
 
@@ -164,7 +172,7 @@ const reviews = [
 
       list!.scrollTo({
         left: position,
-        behavior: reducedMotion ? "instant" : "smooth",
+        behavior: reducedMotion ? "auto" : "smooth",
       });
     }
 
@@ -378,12 +386,13 @@ const reviews = [
     border: 1px solid #c27e8f;
     border-radius: 50%;
     background: #c27e8f;
+    color: #ffffff;
 
     cursor: pointer;
     transition: background 0.2s ease;
   }
 
-  .reviews-arrow img {
+  .reviews-arrow svg {
     display: block;
     width: 27px;
     height: 27px;
@@ -395,9 +404,10 @@ const reviews = [
   }
 
   .reviews-arrow:disabled {
-    background: transparent;
-    border-color: #eed9d9;
-    opacity: 0.55;
+    background: #ffffff;
+    border-color: #d8c6c6;
+    color: #b6a2a2;
+    opacity: 1;
     cursor: default;
   }
 
@@ -434,7 +444,7 @@ const reviews = [
     min-height: 250px;
     padding: 16px;
 
-    border: 1px solid #eed9d9;
+    border: 1px solid #d8c6c6;
     border-radius: 16px;
     background: #ffffff;
 
@@ -598,14 +608,15 @@ const reviews = [
     }
 
     .reviews-list {
+      align-items: flex-start;
       width: calc(100% + 32px);
       gap: 20px;
       padding-right: 32px;
     }
 
     .review-card {
-      flex: 0 0 324px;
-      min-height: 197px;
+      flex: 0 0 min(324px, 42%);
+      min-height: 0;
       padding: 10px;
       gap: 8px;
       border-radius: 12px;
@@ -736,7 +747,7 @@ const reviews = [
 
     .review-card {
       flex: 0 0 min(324px, calc(100% - 38px));
-      min-height: 197px;
+      min-height: 0;
       padding: 10px;
       gap: 8px;
     }

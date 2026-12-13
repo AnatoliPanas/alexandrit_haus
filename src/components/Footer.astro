@@ -63,13 +63,13 @@ const socials = [
   {
     name: "Instagram",
     url: contact.instagram,
-    icon: "/image/Instagram_logo.svg",
+    icon: "/images/footer/instagram.svg",
     mobileOnly: false,
   },
   {
     name: "WhatsApp",
     url: contact.whatsapp,
-    icon: "/image/whatsapp_logo.svg",
+    icon: "/images/footer/whatsapp.svg",
     mobileOnly: true,
   },
   {
@@ -90,7 +90,7 @@ const currentYear = new Date().getFullYear();
 
       <div class="footer-brand">
         <a href="/" class="footer-logo">
-          <img src="/image/logo.svg" alt="AlexandritHaus – Laser & Beauty" />
+          <img src="/images/footer/logo-stacked.svg" alt="AlexandritHaus – Laser & Beauty" />
         </a>
       </div>
 
@@ -151,7 +151,7 @@ const currentYear = new Date().getFullYear();
             rel="noopener noreferrer"
             class="desktop-whatsapp"
           >
-            <img src="/image/whatsapp_logo.svg" alt="" />
+            <img src="/images/footer/whatsapp.svg" alt="" />
 
             <span>WhatsApp schreiben</span>
           </a>
@@ -317,7 +317,7 @@ const currentYear = new Date().getFullYear();
 
   .footer-logo {
     display: block;
-    width: 175px;
+    width: 173px;
     max-width: 100%;
   }
 
@@ -409,10 +409,16 @@ const currentYear = new Date().getFullYear();
     gap: 8px;
   }
 
+  .phone-links a[href^="tel:"] {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .desktop-whatsapp img {
     width: 28px;
     height: 28px;
     object-fit: contain;
+    filter: brightness(0);
   }
 
   .mobile-contact-title,
@@ -458,7 +464,7 @@ const currentYear = new Date().getFullYear();
     gap: 14px;
   }
 
-  .footer-social-link {
+  .footer .footer-social-link {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -553,11 +559,11 @@ const currentYear = new Date().getFullYear();
 
     .footer-brand {
       grid-area: brand;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .footer-logo {
-      width: 110px;
+      width: 150px;
     }
 
     .footer-contact-column {
@@ -587,7 +593,7 @@ const currentYear = new Date().getFullYear();
       gap: 12px;
     }
 
-    .footer-social-link {
+    .footer .footer-social-link {
       width: 24px;
       height: 24px;
     }
@@ -744,7 +750,7 @@ const currentYear = new Date().getFullYear();
     }
 
     .footer-logo {
-      width: 90px;
+      width: 125px;
     }
 
     .footer-social-column {
@@ -755,7 +761,7 @@ const currentYear = new Date().getFullYear();
       gap: 10px;
     }
 
-    .footer-social-link {
+    .footer .footer-social-link {
       width: 21px;
       height: 21px;
     }

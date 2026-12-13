@@ -782,4 +782,21 @@ const preparationGroups = [
       padding: 32px;
     }
   }
+  /* Original decorative asset from Figma */
+  @media (max-width: 1100px) {
+    .preparation-section {
+      background-image: url("/images/preparation/gold-wave.svg");
+      background-repeat: no-repeat;
+      background-size: min(100%, 691px) auto;
+      background-position: right center;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .preparation-section {
+      background-color: var(--color-card, #fff8f7);
+      background-size: 135% auto;
+      background-position: center calc(100% + 45px);
+    }
+  }
 </style>

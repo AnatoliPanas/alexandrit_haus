@@ -22,9 +22,7 @@ const contraindications = [
       <span class="notes-eyebrow">WICHTIGE HINWEISE</span>
 
       <h2 id="notes-title">
-        Wann ist eine Behandlung
-        <span class="heading-break"></span>
-        nicht <span class="gold-underline">möglich?</span>
+        Wann ist eine Behandlung<span class="heading-break"> </span>nicht <span class="gold-underline">möglich?</span>
       </h2>
     </div>
 
@@ -67,7 +65,10 @@ const contraindications = [
             rel="noopener noreferrer"
             class="consultation-button whatsapp-button"
           >
-            <img src="/image/whatsapp_logo.svg" alt="" aria-hidden="true" />
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M8.2 7.5c-.6 0-1.2.6-1.2 1.5 0 3.2 3.8 7 7 7 .9 0 1.5-.6 1.5-1.2l.1-.9-2.5-1.2-1 1c-1.5-.6-2.7-1.8-3.3-3.3l1-1L8.7 7.5Z" fill="currentColor" />
+            </svg>
             BERATUNG PER WHATSAPP
           </a>
 
@@ -140,7 +141,7 @@ const contraindications = [
   }
 
   .heading-break {
-    display: none;
+    display: inline;
   }
 
   /* GOLD UNDERLINE */
@@ -184,11 +185,11 @@ const contraindications = [
     border-radius: 16px;
 
     background: linear-gradient(
-      145deg,
-      #f7eeee 0%,
-      #ecd8d9 55%,
-      #ecd8d9 75%,
-      #fffaf8 100%
+      35deg,
+      #fffaf8 0%,
+      #f7eeee 25%,
+      #ecd8d9 65%,
+      #ecd8d9 100%
     );
 
     overflow: hidden;
@@ -347,7 +348,7 @@ const contraindications = [
     box-shadow: 0 3px 6px rgb(0 0 0 / 12%);
   }
 
-  .whatsapp-button img {
+  .whatsapp-button svg {
     display: block;
 
     width: 24px;
@@ -538,6 +539,10 @@ const contraindications = [
   @media (max-width: 700px) {
     .treatment-notes {
       padding: 20px 20px 30px;
+      background-image: url("/images/preparation/gold-wave.svg"), url("/images/preparation/gold-wave.svg");
+      background-repeat: no-repeat;
+      background-size: 115% auto, 115% auto;
+      background-position: center top, center bottom;
     }
 
     .notes-inner {

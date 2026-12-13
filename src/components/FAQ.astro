@@ -10,12 +10,12 @@ const questions = [
     ],
   },
   {
-    question: "Wie viele Behandlungen brauche ich – und wie oft?",
+    question: "Wie viele Behandlungen benötige ich?",
     answer: [
       "In der Regel sind 6–10 Behandlungen erforderlich, um ein langanhaltendes und sichtbares Ergebnis zu erzielen.",
       "Die genaue Anzahl hängt von verschiedenen Faktoren ab, z. B. vom Haut- und Haartyp, der behandelten Körperzone, dem Haarwachstumszyklus und individuellen hormonellen Einflüssen.",
     ],
-    note: "Die Anzahl und die Abstände der Behandlungen werden individuell abgestimmt.",
+    note: "Nach der ersten Behandlung kann bereits eine Reduktion des Haarwuchses spürbar sein.",
   },
   {
     question: "Sind die Haare danach für immer weg?",
@@ -25,10 +25,10 @@ const questions = [
     ],
   },
   {
-    question: "Funktioniert der Laser auch bei hellen Haaren?",
+    question: "Wann sehe ich die ersten Ergebnisse?",
     answer: [
-      "Die Wirksamkeit der Behandlung hängt unter anderem von der Haarfarbe und dem Melaningehalt der Haare ab.",
-      "Bei einem persönlichen Beratungsgespräch prüfen wir, ob die Behandlung für Sie geeignet ist.",
+      "Erste Veränderungen können bereits nach der ersten Behandlung sichtbar werden.",
+      "Wann Ergebnisse sichtbar werden, hängt von der behandelten Zone und individuellen Faktoren ab.",
     ],
   },
   {
@@ -39,14 +39,25 @@ const questions = [
     ],
   },
 ];
+const desktopQuestions = [0, 3, 2, 1, 4].map((index) => questions[index]);
+const responsiveQuestions = [
+  { ...questions[1], question: "Wie viele Behandlungen sind notwendig?" },
+  { ...questions[0], question: "Ist die Behandlung schmerzhaft?" },
+  { ...questions[4], question: "Ist die Laser-Haarentfernung sicher?" },
+  { ...questions[2], question: "Wie lange hält das Ergebnis?" },
+];
 ---
 
 <section class="faq-section" id="faq" aria-labelledby="faq-title">
   <div class="faq-inner">
     <h2 id="faq-title">FAQ</h2>
 
-    <div class="faq-list">
-      {questions.map((item, index) => (
+    {[
+      { items: desktopQuestions, variant: "desktop" },
+      { items: responsiveQuestions, variant: "responsive" },
+    ].map(({ items, variant }) => (
+    <div class:list={["faq-list", `faq-list--${variant}`]}>
+      {items.map((item, index) => (
         <details class="faq-item" open={index === 0}>
           <summary>
             <span class="faq-question">{item.question}</span>
@@ -63,7 +74,7 @@ const questions = [
               <p>{paragraph}</p>
             ))}
 
-            {item.note && (
+            {variant === "responsive" && item.note && (
               <div class="faq-note">
                 <img src={`${iconPath}/info.svg`} alt="" aria-hidden="true" />
 
@@ -74,6 +85,7 @@ const questions = [
         </details>
       ))}
     </div>
+    ))}
   </div>
 </section>
 
@@ -115,6 +127,10 @@ const questions = [
     flex-direction: column;
     gap: 15px;
   }
+
+  .faq-list--responsive { display: none; }
+
+  .faq-list--desktop .faq-item:first-child { margin-bottom: 24px; }
 
   /* FAQ ITEM */
 
@@ -166,7 +182,7 @@ const questions = [
   }
 
   .faq-item[open] summary {
-    background: #fff2f2;
+    background: #ecd8d9;
     border-bottom: 1px solid #eed9d9;
   }
 
@@ -271,6 +287,16 @@ const questions = [
      ========================= */
 
   @media (max-width: 1100px) {
+    .faq-list--desktop { display: none; }
+    .faq-list--responsive { display: flex; }
+    .faq-item[open] summary { background: #fff2f2; }
+    .faq-section {
+      background-image: url("/images/preparation/gold-wave.svg");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 100% auto;
+    }
+
     .faq-section {
       padding: 40px 32px;
     }
@@ -335,6 +361,7 @@ const questions = [
 
   @media (max-width: 700px) {
     .faq-section {
+      background-image: none;
       padding: 20px;
     }
 
