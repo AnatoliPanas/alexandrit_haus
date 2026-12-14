@@ -13,21 +13,27 @@
       verbinden. Ich freue mich darauf, Sie in Lindau persönlich zu begrüßen!
     </p>
 
-    <img
-      class="ueber-gruenderin-image"
-      src="/images/ueber_gruenderin/grunderin_image.svg"
-      alt="Tetiana Aleksandrova, Gründerin von AlexandritHaus"
-    />
+    <div class="ueber-gruenderin-image-wrapper">
+      <picture class="ueber-gruenderin-image">
+        <source
+          media="(max-width: 1199px)"
+          srcset="/images/ueber_gruenderin/grunderin_image_mobile.svg"
+        />
+        <img
+          src="/images/ueber_gruenderin/grunderin_image.svg"
+          alt="Tetiana Aleksandrova, Gründerin von AlexandritHaus"
+        />
+      </picture>
 
-    <div class="ueber-gruenderin-signature">
-      <span class="ueber-gruenderin-name">Tetiana Aleksandrova</span>
-      <span class="ueber-gruenderin-role">
-        Gründerin von AlexandritHaus – Laser &amp; Beauty
-      </span>
+      <div class="ueber-gruenderin-signature">
+        <span class="ueber-gruenderin-name">Tetiana Aleksandrova</span>
+        <span class="ueber-gruenderin-role">
+          Gründerin von AlexandritHaus – Laser &amp; Beauty
+        </span>
+      </div>
     </div>
   </div>
 </section>
-
 
 <style>
   .ueber-gruenderin {
@@ -92,13 +98,27 @@
     color: #000000;
   }
 
+  .ueber-gruenderin-image-wrapper {
+    width: 398px;
+    height: 537px;
+    flex: 0 0 398px;
+    position: static;
+  }
+
   .ueber-gruenderin-image {
     display: block;
     width: 398px;
     height: 537px;
-    object-fit: cover;
+    overflow: hidden;
     border: 0.5px solid #87495e;
     border-radius: 50% 50% 0 0 / 33.05% 33.05% 0 0;
+  }
+
+  .ueber-gruenderin-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .ueber-gruenderin-signature {
@@ -159,16 +179,24 @@
       color: #65464a;
     }
 
-    .ueber-gruenderin-image {
+    .ueber-gruenderin-image-wrapper {
+      position: relative;
       width: 100%;
       height: 293px;
+      flex: none;
+    }
+
+    .ueber-gruenderin-image {
+      width: 100%;
+      height: 100%;
       flex: none;
       border: none;
       border-radius: 16px;
     }
 
     .ueber-gruenderin-signature {
-      top: 446px;
+      top: auto;
+      bottom: 8px;
       left: 6px;
       width: calc(100% - 13px);
       height: 59px;
