@@ -1,0 +1,189 @@
+<section class="qualifikation">
+  <h2 class="qualifikation-title">Qualifikationen</h2>
+
+  <div class="qualifikation-certificates">
+    <button
+      class="certificate-button"
+      type="button"
+      aria-label="Zertifikat 1 vergrößern"
+    >
+      <img src="/images/qualifikation/1.PNG" alt="Zertifikat 1" />
+    </button>
+
+    <button
+      class="certificate-button"
+      type="button"
+      aria-label="Zertifikat 2 vergrößern"
+    >
+      <img src="/images/qualifikation/2.PNG" alt="Zertifikat 2" />
+    </button>
+
+    <button
+      class="certificate-button"
+      type="button"
+      aria-label="Zertifikat 3 vergrößern"
+    >
+      <img src="/images/qualifikation/3.PNG" alt="Zertifikat 3" />
+    </button>
+  </div>
+
+  <dialog class="certificate-modal" aria-label="Zertifikat vergrößern">
+    <img class="certificate-modal-image" src="" alt="" />
+  </dialog>
+</section>
+
+<style>
+  .qualifikation {
+    width: min(1200px, calc(100% - 40px));
+    margin: 48px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 41px;
+  }
+
+  .qualifikation-title {
+    width: 100%;
+    height: 39px;
+    margin: 0;
+    font-family: var(--font-label);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 39px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: linear-gradient(91.43deg, #e8bb61 -26.74%, #826936 117.04%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .qualifikation-certificates {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 147px;
+  }
+
+  .certificate-button {
+    display: block;
+    width: 302px;
+    height: 429px;
+    flex: 0 0 302px;
+    padding: 0;
+    border: none;
+    appearance: none;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .certificate-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .certificate-button:focus-visible {
+    outline: 2px solid #c27e8f;
+    outline-offset: 4px;
+  }
+
+  .certificate-modal {
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .certificate-modal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  .certificate-modal-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .certificate-modal[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+  }
+
+  @media (max-width: 1199px) {
+    .qualifikation {
+      gap: 15px;
+    }
+
+    .qualifikation-title {
+      height: 15px;
+      font-size: 12px;
+      line-height: 15px;
+    }
+
+    .qualifikation-certificates {
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .certificate-button {
+      width: 148px;
+      height: 210px;
+      flex: 0 0 148px;
+    }
+
+    .certificate-button img {
+      border-radius: 8px;
+    }
+  }
+</style>
+
+<script>
+  const certificateButtons = document.querySelectorAll<HTMLButtonElement>(
+    ".certificate-button",
+  );
+
+  const certificateModal =
+    document.querySelector<HTMLDialogElement>(".certificate-modal");
+
+  const modalImage = document.querySelector<HTMLImageElement>(
+    ".certificate-modal-image",
+  );
+
+  certificateButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!certificateModal || !modalImage) return;
+
+      const image = button.querySelector("img");
+
+      if (!image) return;
+
+      const certificatePath = image.getAttribute("src");
+
+      if (!certificatePath) return;
+
+      modalImage.src = certificatePath;
+      modalImage.alt = image.alt;
+
+      certificateModal.showModal();
+    });
+  });
+
+  certificateModal?.addEventListener("click", (event) => {
+    if (event.target === certificateModal) {
+      certificateModal.close();
+    }
+  });
+</script>
