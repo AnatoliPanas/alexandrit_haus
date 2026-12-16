@@ -1,0 +1,244 @@
+---
+import "./header.css";
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <!-- Logo -->
+    <a href="/" class="logo">
+      <img src="/image/logo.svg" alt="AlexandritHaus" />
+    </a>
+
+    <!-- Main navigation -->
+    <nav class="main-navigation" aria-label="Hauptnavigation">
+      <a class="nav-aktionen" href="#aktionen">
+        Aktionen
+      </a>
+
+      <div class="treatment-dropdown">
+        <button
+          class="nav-treatment"
+          id="treatment-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="desktop-treatment-submenu"
+        >
+          Behandlungen
+        </button>
+
+        <button
+          class="treatment-arrow"
+          id="treatment-arrow"
+          type="button"
+          aria-label="Behandlungen öffnen"
+          aria-expanded="false"
+          aria-controls="desktop-treatment-submenu"
+        >
+          <span class="chevron"></span>
+        </button>
+
+        <div class="treatment-submenu" id="desktop-treatment-submenu" hidden>
+          <a href="#laser-haarentfernung">Laser Haarentfernung</a>
+          <a href="#elektroepilation">Elektroepilation</a>
+          <a href="#kosmetologie">Kosmetologie</a>
+          <a href="#manikuere-fusspflege">Maniküre/Fußpflege</a>
+        </div>
+      </div>
+
+      <a class="nav-about" href="#about">
+        Über uns
+      </a>
+
+      <a class="nav-why" href="#why">
+        Warum wir
+      </a>
+
+      <button
+        class="nav-process"
+        id="process-toggle"
+        type="button"
+        aria-expanded="false"
+      >
+        Ablauf
+      </button>
+
+      <button
+        class="process-arrow"
+        id="process-arrow"
+        type="button"
+        aria-label="Ablauf öffnen"
+      >
+        <span class="chevron"></span>
+      </button>
+
+      <a class="nav-faq" href="#faq">
+        FAQ
+      </a>
+
+      <a class="nav-bewertungen" href="#bewertungen">
+        Bewertungen
+      </a>
+
+      <a class="nav-footer" href="#footer">
+        Kontakt
+      </a>
+
+      <a
+        class="nav-whatsapp"
+        href="https://wa.me/4915226531813?text=Hallo%21%20Ich%20m%C3%B6chte%20einen%20Termin%20vereinbaren."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp
+      </a>
+    </nav>
+
+    <!-- Header actions: Language + Mobile menu -->
+    <div class="header-actions">
+      <!-- Language selector -->
+      <div class="language-selector">
+        <button
+          class="language-toggle"
+          id="language-toggle"
+          type="button"
+          aria-expanded="false"
+        >
+          <span id="current-language">DE</span>
+          <span class="language-arrow">
+            <span class="chevron"></span>
+          </span>
+        </button>
+
+        <div class="language-menu" id="language-menu" hidden>
+          <button type="button" data-language="DE">
+            DE
+          </button>
+          <button type="button" data-language="RU">
+            RU
+          </button>
+          <button type="button" data-language="UA">
+            UA
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Menü öffnen"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Sidebar -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<aside class="mobile-sidebar" id="mobile-sidebar" aria-hidden="true">
+  <!-- Sidebar header -->
+  <div class="sidebar-header">
+    <span class="sidebar-brand">AlexandritHaus</span>
+
+    <button
+      class="sidebar-close"
+      id="sidebar-close"
+      type="button"
+      aria-label="Menü schließen"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Sidebar navigation -->
+  <nav class="sidebar-navigation" aria-label="Mobile Navigation">
+    <a href="#aktionen" class="sidebar-link">
+      <span>Aktionen</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+    <button
+      class="sidebar-link sidebar-treatment-toggle"
+      id="sidebar-treatment-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="sidebar-treatment-submenu"
+    >
+      <span>Behandlungen</span>
+      <span class="sidebar-arrow">›</span>
+    </button>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-submenu" id="sidebar-treatment-submenu" hidden>
+      <a href="#laser-haarentfernung">Laser Haarentfernung</a>
+      <a href="#elektroepilation">Elektroepilation</a>
+      <a href="#kosmetologie">Kosmetologie</a>
+      <a href="#manikuere-fusspflege">Maniküre/Fußpflege</a>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <a href="#about" class="sidebar-link">
+      <span>Über uns</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#why" class="sidebar-link">
+      <span>Warum wir?</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#ablauf" class="sidebar-link">
+      <span>Ablauf</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#faq" class="sidebar-link">
+      <span>FAQ</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#bewertungen" class="sidebar-link">
+      <span>Bewertungen</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <a href="#footer" class="sidebar-link">
+      <span>Kontakt</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <a
+      href="https://wa.me/4915226531813?text=Hallo%21%20Ich%20m%C3%B6chte%20einen%20Termin%20vereinbaren."
+      class="sidebar-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>WhatsApp</span>
+      <span class="sidebar-arrow">›</span>
+    </a>
+    <div class="sidebar-divider"></div>
+
+    <!-- Appointment button -->
+    <a href="#kontakt" class="sidebar-appointment">
+      <span>Jetzt Termin buchen</span>
+      <span>→</span>
+    </a>
+  </nav>
+</aside>
+
+<script>
+  import "./header.ts";
+</script>
