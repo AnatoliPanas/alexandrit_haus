@@ -1,0 +1,288 @@
+<section class="unser-team" id="team">
+  <div class="unser-team-header">
+    <span class="unser-team-label">UNSER TEAM</span>
+
+    <h2>Unser Team aus Expertinnen</h2>
+
+    <p>Erfahren, qualifiziert und Leidenschaft für Ihre Schönheit</p>
+  </div>
+
+  <div class="unser-team-cards">
+    <article class="unser-team-card unser-team-card-owner">
+      <div class="unser-team-photo">
+        <img src="/images/unser_team/inhaberin/Aleksandrova_Tetiana.svg" alt="Aleksandrova Tetiana" />
+      </div>
+
+      <div class="unser-team-info">
+        <h3>Aleksandrova Tetiana</h3>
+        <span class="unser-team-role">
+          Inhaberin, Kosmetikerin, Laserspezialistin
+        </span>
+        <p>Spezialisiert auf Laser-Haarentfernung mit dem DEKA Motus AX.</p>
+      </div>
+    </article>
+
+    <article class="unser-team-card">
+      <div class="unser-team-photo">
+        <img src="/images/unser_team/Dolynka_Tetiana.svg" alt="Dolynka Tetiana" />
+      </div>
+
+      <div class="unser-team-info">
+        <h3>Dolynka Tetiana</h3>
+        <span class="unser-team-role">Maniküre &amp; Pediküre</span>
+        <p>Spezialisiert auf Laser-Haarentfernung mit dem DEKA Motus AX.</p>
+      </div>
+    </article>
+
+    <article class="unser-team-card">
+      <div class="unser-team-photo">
+        <img src="/images/unser_team/Stepchenko_Lina.svg" alt="Stepchenko Lina" />
+      </div>
+
+      <div class="unser-team-info">
+        <h3>Stepchenko Lina</h3>
+        <span class="unser-team-role">Maniküre &amp; Pediküre</span>
+        <p>Spezialisiert auf Laser-Haarentfernung mit dem DEKA Motus AX.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .unser-team {
+    width: min(1200px, calc(100% - 40px));
+    margin: 48px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 41px;
+  }
+
+  .unser-team-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .unser-team-label {
+    font-family: var(--font-label);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 39px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: linear-gradient(91.43deg, #e8bb61 -26.74%, #826936 117.04%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .unser-team-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 87px;
+    color: #250702;
+  }
+
+  .unser-team-header p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #948582;
+  }
+
+  .unser-team-cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34px;
+  }
+
+  .unser-team-card {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 420px;
+    padding: 36px 29px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    border: 0.5px solid #3e292c;
+    border-radius: 16px;
+  }
+
+  .unser-team-card-owner {
+    background: conic-gradient(
+      from 180deg at 50% 50%,
+      #ffffff 0deg,
+      #d6b477 180deg,
+      #ffffff 360deg
+    );
+  }
+
+  .unser-team-photo {
+    width: 220px;
+    height: 220px;
+    flex: 0 0 220px;
+    overflow: hidden;
+    border: 1px solid #eed9d9;
+    border-radius: 50%;
+  }
+
+  .unser-team-card-owner .unser-team-photo {
+    border-color: #e8bb61;
+  }
+
+  .unser-team-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .unser-team-info {
+    width: 100%;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .unser-team-info h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 27px;
+    color: #3e292c;
+  }
+
+  .unser-team-role {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 20px;
+    padding: 3px 10px;
+    box-sizing: border-box;
+    border-radius: 333px;
+    background: linear-gradient(268.84deg, #f4d0d0 0.14%, #ffffff 99.86%);
+    border: 1px solid #eed9d9;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #000000;
+  }
+
+  .unser-team-card-owner .unser-team-role {
+    background: linear-gradient(91.43deg, #e8bb61 -26.74%, #826936 117.04%);
+    border: none;
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .unser-team-info p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #65464a;
+    text-align: left;
+  }
+  @media (max-width: 1199px) {
+    .unser-team {
+      gap: 15px;
+    }
+
+    .unser-team-header {
+      gap: 5px;
+    }
+
+    .unser-team-label {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 15px;
+      letter-spacing: 0.15em;
+    }
+
+    .unser-team-header h2 {
+      width: 191px;
+      font-size: 24px;
+      line-height: 28px;
+    }
+
+    .unser-team-header p {
+      width: 218px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .unser-team-cards {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .unser-team-card {
+      height: 103px;
+      padding: 12px 11px;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 5px;
+      border-radius: 8px;
+    }
+
+    .unser-team-photo {
+      width: 79px;
+      height: 79px;
+      flex: 0 0 79px;
+      border: none;
+    }
+
+    .unser-team-card-owner .unser-team-photo {
+      border: none;
+    }
+
+    .unser-team-info {
+      min-width: 0;
+      margin-top: 0;
+      padding-left: 9px;
+      border-left: 1px solid #f3e3e1;
+      align-items: flex-start;
+      gap: 5px;
+      text-align: left;
+    }
+
+    .unser-team-card-owner .unser-team-info {
+      border-left-color: #d6b477;
+    }
+
+    .unser-team-info h3 {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 17px;
+    }
+
+    .unser-team-role {
+      min-height: 20px;
+      padding: 3px 10px;
+      font-size: 10px;
+      line-height: 14px;
+      white-space: nowrap;
+    }
+
+    .unser-team-info p {
+      font-size: 10px;
+      line-height: 12px;
+    }
+  }
+</style>
